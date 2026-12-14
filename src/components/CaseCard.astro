@@ -1,0 +1,92 @@
+---
+import Arrow from './Arrow.astro';
+const { c, index = 0, mode = 'link', class: cls = '' } = Astro.props;
+// mode: 'link' → whole card goes to /oppdrag#slug ; 'expand' → inline "Les mer" toggle
+const tints = ['var(--green-200)', 'var(--blue)', 'var(--red-100)', 'var(--sand)', 'var(--brown-100)'];
+const tint = tints[index % tints.length];
+const host = c.productLink ? new URL(c.productLink).hostname.replace(/^www\./, '') : null;
+const [lead, ...rest] = c.paragraphs;
+const isLink = mode === 'link';
+const Tag = isLink ? 'a' : 'article';
+---
+<Tag
+  class={`case ${cls}`}
+  id={isLink ? undefined : c.slug}
+  href={isLink ? `/oppdrag#${c.slug}` : undefined}
+  data-group={c.group}
+  style={`--tint:${tint}`}
+>
+  <div class="case-media">
+    {c.image
+      ? <img src={c.image} alt="" loading="lazy" decoding="async" width="1000" height="750" />
+      : <div class="case-placeholder">{c.logo ? <img src={c.logo} alt="" loading="lazy" /> : <span>{c.customer}</span>}</div>}
+  </div>
+  <div class="case-body">
+    <div class="case-meta">
+      {c.logo ? <img class="case-logo" src={c.logo} alt={c.customer} loading="lazy" /> : <span class="case-customer">{c.customer}</span>}
+      <span class="chip">{c.group}</span>
+    </div>
+    <h3 class="case-title">{c.title}</h3>
+    <p class="case-text">{lead}</p>
+
+    {!isLink && (
+      <div class="case-more" id={`more-${c.slug}`} hidden>
+        {rest.map((p) => <p>{p}</p>)}
+        {c.services.length > 0 && (
+          <ul class="case-services">{c.services.map((s) => <li class="chip">{s}</li>)}</ul>
+        )}
+      </div>
+    )}
+
+    <div class="case-actions">
+      {isLink
+        ? <span class="link-arrow">Les mer <Arrow /></span>
+        : rest.length > 0 && (
+            <button class="more-btn" type="button" aria-expanded="false" aria-controls={`more-${c.slug}`} data-more>
+              <span data-label>Les mer</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          )}
+      {!isLink && host && (
+        <a class="ext" href={c.productLink} target="_blank" rel="noopener">{host} <Arrow dir="out" /><span class="sr-only"> (åpnes i ny fane)</span></a>
+      )}
+    </div>
+  </div>
+</Tag>
+
+<style>
+  .case {
+    display: flex; flex-direction: column; background: #fff; border-radius: var(--r-lg); overflow: hidden;
+    text-decoration: none; color: inherit; position: relative;
+    transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  a.case:hover, article.case:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(31,69,68,.45); }
+  .case-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); position: relative; }
+  .case-media > img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .case:hover .case-media > img { transform: scale(1.045); }
+  .case-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 18%; }
+  .case-placeholder img { max-width: 70%; max-height: 72px; width: auto; object-fit: contain; transition: transform .6s var(--ease); }
+  .case:hover .case-placeholder img { transform: scale(1.06); }
+  .case-placeholder span { font-family: var(--serif); font-size: 1.8rem; }
+  .case-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+  .case-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 30px; }
+  .case-logo { height: 22px; width: auto; max-width: 110px; object-fit: contain; object-position: left center; }
+  .case-customer { font-weight: 500; font-size: .9rem; }
+  .case-title { font-size: 1.35rem; line-height: 1.22; margin-bottom: 10px; }
+  .case-text { color: var(--ink-2); font-size: .95rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .case.is-open .case-text { -webkit-line-clamp: unset; display: block; }
+  .case-more { color: var(--ink-2); font-size: .95rem; line-height: 1.55; display: grid; gap: 12px; margin-top: 12px; }
+  .case-more[hidden] { display: none; }
+  .case-services { display: flex; flex-wrap: wrap; gap: 6px; }
+  .case-actions { margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: .92rem; }
+  .more-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 0; cursor: pointer; font-weight: 500; }
+  .more-btn svg { width: 12px; height: 12px; transition: transform .3s var(--ease); }
+  .more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .more-btn:hover [data-label] { text-decoration: underline; text-underline-offset: 3px; }
+  .ext { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); text-decoration: none; transition: color .2s; }
+  .ext :global(svg) { width: 14px; height: 14px; transition: transform .25s var(--ease); }
+  .ext:hover { color: var(--ink); }
+  .ext:hover :global(svg) { transform: translate(2px, -2px); }
+  .case:target { box-shadow: 0 0 0 2px var(--green-900); }
+</style>

@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Telenor",
+  "logo": "/img/kunder/telenor.png",
+  "shown": true
+ },
+ {
+  "name": "NRK",
+  "logo": "/img/kunder/nrk.svg",
+  "shown": true
+ },
+ {
+  "name": "Nav",
+  "logo": "/img/kunder/nav.png",
+  "shown": true
+ },
+ {
+  "name": "FINN.no",
+  "logo": "/img/kunder/finn.png",
+  "shown": true
+ },
+ {
+  "name": "DNB",
+  "logo": "/img/kunder/dnb.svg",
+  "shown": true
+ },
+ {
+  "name": "Posten",
+  "logo": "/img/kunder/posten.svg",
+  "shown": true
+ },
+ {
+  "name": "TV 2",
+  "logo": "/img/kunder/tv2.png",
+  "shown": true
+ },
+ {
+  "name": "Yr",
+  "logo": "/img/kunder/yr.svg",
+  "shown": true
+ },
+ {
+  "name": "Storebrand",
+  "logo": "/img/kunder/storebrand.svg",
+  "shown": true
+ },
+ {
+  "name": "DNV",
+  "logo": "/img/kunder/dnv.svg",
+  "shown": true
+ },
+ {
+  "name": "Skatteetaten",
+  "logo": "/img/kunder/skatteetaten.svg",
+  "shown": true
+ },
+ {
+  "name": "Kahoot!",
+  "logo": "/img/kunder/kahoot.png",
+  "shown": true
+ },
+ {
+  "name": "Gjensidige",
+  "logo": "/img/kunder/gjensidige.svg",
+  "shown": true
+ },
+ {
+  "name": "Lånekassen",
+  "logo": "/img/kunder/lanekassen.svg",
+  "shown": true
+ },
+ {
+  "name": "Statens vegvesen",
+  "logo": "/img/kunder/statens-vegvesen.svg",
+  "shown": true
+ },
+ {
+  "name": "Oda",
+  "logo": "/img/kunder/oda.svg",
+  "shown": true
+ },
+ {
+  "name": "Entur",
+  "logo": "/img/kunder/entur.svg",
+  "shown": true
+ },
+ {
+  "name": "Schibsted",
+  "logo": "/img/kunder/schibsted.png",
+  "shown": true
+ },
+ {
+  "name": "Visma",
+  "logo": "/img/kunder/visma.svg",
+  "shown": true
+ },
+ {
+  "name": "Sikt",
+  "logo": "/img/kunder/sikt.png",
+  "shown": true
+ },
+ {
+  "name": "RiksTV",
+  "logo": "/img/kunder/rikstv.png",
+  "shown": true
+ },
+ {
+  "name": "Gyldendal",
+  "logo": "/img/kunder/gyldendal.png",
+  "shown": true
+ },
+ {
+  "name": "Norsk helsenett",
+  "logo": "/img/kunder/norsk-helsenett.svg",
+  "shown": true
+ },
+ {
+  "name": "Digitaliseringsdirektoratet",
+  "logo": "/img/kunder/digitaliseringsdirektoratet.svg",
+  "shown": true
+ },
+ {
+  "name": "Tet Digital (Ruter)",
+  "logo": "/img/kunder/tet-digital.svg",
+  "shown": true
+ },
+ {
+  "name": "Ice",
+  "logo": "/img/kunder/ice.png",
+  "shown": true
+ },
+ {
+  "name": "Sjøfartsdirektoratet",
+  "logo": "/img/kunder/sjofartsdirektoratet.svg",
+  "shown": true
+ },
+ {
+  "name": "DIPS",
+  "logo": "/img/kunder/dips.svg",
+  "shown": true
+ },
+ {
+  "name": "Inline X",
+  "logo": "/img/kunder/inline-x.svg",
+  "shown": true
+ },
+ {
+  "name": "Tomra",
+  "logo": "/img/kunder/tomra.png",
+  "shown": true
+ },
+ {
+  "name": "Aidn",
+  "logo": "/img/kunder/aidn.svg",
+  "shown": false
+ },
+ {
+  "name": "Arbeidstilsynet",
+  "logo": "/img/kunder/arbeidstilsynet.svg",
+  "shown": false
+ },
+ {
+  "name": "Artsdatabanken",
+  "logo": "/img/kunder/artsdatabanken.png",
+  "shown": false
+ },
+ {
+  "name": "Bokbasen",
+  "logo": "/img/kunder/bokbasen.svg",
+  "shown": false
+ },
+ {
+  "name": "Eelume",
+  "logo": "/img/kunder/eelume.svg",
+  "shown": false
+ },
+ {
+  "name": "FeltGIS",
+  "logo": "/img/kunder/feltgis.svg",
+  "shown": false
+ },
+ {
+  "name": "Gibson Shipbrokers",
+  "logo": "/img/kunder/gibson-shipbrokers.svg",
+  "shown": false
+ },
+ {
+  "name": "If",
+  "logo": "/img/kunder/if.svg",
+  "shown": false
+ },
+ {
+  "name": "Kilter",
+  "logo": "/img/kunder/kilter.png",
+  "shown": false
+ },
+ {
+  "name": "SLB",
+  "logo": "/img/kunder/slb.png",
+  "shown": false
+ },
+ {
+  "name": "Spond",
+  "logo": "/img/kunder/spond.png",
+  "shown": false
+ },
+ {
+  "name": "SportAI",
+  "logo": "/img/kunder/sportai.svg",
+  "shown": false
+ },
+ {
+  "name": "Take Take Take",
+  "logo": "/img/kunder/take-take-take.svg",
+  "shown": false
+ },
+ {
+  "name": "Unilabs",
+  "logo": "/img/kunder/unilabs.svg",
+  "shown": false
+ }
+]

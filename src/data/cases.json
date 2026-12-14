@@ -1,0 +1,872 @@
+[
+ {
+  "slug": "dnb-mobilbanken",
+  "title": "DNB – mobilbanken",
+  "customer": "DNB",
+  "logo": "/img/kunder/dnb.svg",
+  "paragraphs": [
+   "I mobilbanken har DNB et eget team for pengehåndtering, med ansvar for sparing, budsjetter og oversikt over pengebruken.",
+   "Vi bisto teamet med Android-utvikling, blant annet et nytt søkefilter for transaksjoner, som var en av de mest etterspurte funksjonene, og automatiske forslag når kundene flytter transaksjoner til en annen kategori. Vi var også med på å lage komponentbiblioteket DNB bruker på tvers av appene, og på utviklingsplattformen for den nye nettbanken."
+  ],
+  "image": "/img/cases/dnb-mobilbanken.webp",
+  "productLink": "https://www.dnb.no",
+  "group": "Finans og forsikring",
+  "industry": "Finans og forsikring",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:05:00.000Z"
+ },
+ {
+  "slug": "dnv-utslipp-og-regelverk-for-skipsfarten",
+  "title": "DNV – utslipp og regelverk for skipsfarten",
+  "customer": "DNV",
+  "logo": "/img/kunder/dnv.svg",
+  "paragraphs": [
+   "DNV lager digitale tjenester for skipsfarten. I Emissions Connect samler rederiene inn, verifiserer og rapporterer utslippsdata fra skipene, i tråd med nye regler fra IMO og EU.",
+   "Vi bistår DNV med design og utvikling av Emissions Connect, av Rules & Standards Explorer og IMO Vega, der verft, skipsdesignere og myndigheter finner regelverket, og av Data Workbench, der banker og redere deler verifiserte data."
+  ],
+  "image": "/img/cases/dnv-utslipp-og-regelverk-for-skipsfarten.webp",
+  "productLink": "https://www.dnv.com/maritime",
+  "group": "Maritim",
+  "industry": "Maritim og shipping",
+  "ai": null,
+  "services": [
+   "Design",
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:32:00.000Z"
+ },
+ {
+  "slug": "finn-jobb-ai-verktoy-for-jobbsokere",
+  "title": "FINN Jobb – AI-verktøy for jobbsøkere",
+  "customer": "FINN.no",
+  "logo": "/img/kunder/finn.png",
+  "paragraphs": [
+   "User Activation-teamet i FINN Jobb skal gi nye brukere en god start, slik at FINN blir førstevalget når de søker jobb. Teamet jobber på tvers av web og appene.",
+   "Vi bisto FINN Jobb med å utvikle og lansere onboarding, komponenter som får brukerne til å fylle ut profilen, og de AI-baserte verktøyene JobMatch og JobCompass. Arbeidet gikk fra innsikt og konsepter til prototyper, brukertester og visuell design."
+  ],
+  "image": "/img/cases/finn-jobb-ai-verktoy-for-jobbsokere.webp",
+  "productLink": "https://www.finn.no/job",
+  "group": "AI",
+  "industry": "Handel og forbruker",
+  "ai": "AI i løsningen",
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T15:05:00.000Z"
+ },
+ {
+  "slug": "finn-no-trygg-handel-pa-torget",
+  "title": "FINN.no – trygg handel på Torget",
+  "customer": "FINN.no",
+  "logo": "/img/kunder/finn.png",
+  "paragraphs": [
+   "FINN.no er Norges største markedsplass, og Torget er en av de viktigste delene. For å møte økt konkurranse i bruktmarkedet laget FINN en ny tjeneste for raske og trygge handler, med ny registreringsflyt, betaling og oversikt over pågående kjøp og salg.",
+   "Vi var med på å utvikle tjenesten. Vi har også jobbet med trygg bruktbilhandel mellom privatpersoner, med Recommerce på tvers av FINN, Tori, Blocket og DBA, og med Honk, markedsplassen for bilabonnement i Norge og Sverige."
+  ],
+  "image": "/img/cases/finn-no-trygg-handel-pa-torget.webp",
+  "productLink": "https://www.finn.no",
+  "group": "Handel",
+  "industry": "Handel og forbruker",
+  "ai": null,
+  "services": [
+   "Utvikling",
+   "Design"
+  ],
+  "edited": "2026-10-15T15:05:00.000Z"
+ },
+ {
+  "slug": "kahoot-laering-for-alle",
+  "title": "Kahoot! – læring for alle",
+  "customer": "Kahoot!",
+  "logo": "/img/kunder/kahoot.png",
+  "paragraphs": [
+   "Kahoot! er en spillbasert læringsplattform som brukes av lærere, elever og bedrifter over hele verden. Tjenesten skal fungere for alle, også elever med lærevansker og eldre med lite teknisk erfaring.",
+   "Vi har bistått Kahoot! med UX og UI i flere år, først i mobilappen og nå på kahoot.com, med vekt på universell utforming og brukertester med et bredt utvalg brukere."
+  ],
+  "image": "/img/cases/kahoot-laering-for-alle.webp",
+  "productLink": "https://kahoot.com",
+  "group": "Spill og læring",
+  "industry": "Teknologi og SaaS",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-16T08:36:00.000Z"
+ },
+ {
+  "slug": "nav-nye-losninger-for-stonadene",
+  "title": "Nav – nye løsninger for stønadene",
+  "customer": "Nav",
+  "logo": "/img/kunder/nav.png",
+  "paragraphs": [
+   "I produktområde arbeidsavklaringspenger (AAP) moderniserer Nav alle deler av stønaden, fra søknadsskjema og innsyn i egen sak for innbyggerne til nye verktøy for saksbehandlerne. Vi bistår Nav med frontendutviklingen i produktområdet.",
+   "Vi er også med i teamet som lager løsningene for pleiepenger, omsorgspenger og opplæringspenger, og tester moderniseringen av pensjon og uføretrygd. Designerne våre har jobbet i Digisos, som lager søknaden om økonomisk sosialhjelp på nav.no."
+  ],
+  "image": null,
+  "productLink": "https://www.nav.no",
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Design",
+   "Utvikling",
+   "Test og kvalitet"
+  ],
+  "edited": "2026-10-15T14:32:00.000Z"
+ },
+ {
+  "slug": "norsk-helsenett-nasjonale-e-helselosninger",
+  "title": "Norsk helsenett – nasjonale e-helseløsninger",
+  "customer": "Norsk helsenett",
+  "logo": "/img/kunder/norsk-helsenett.svg",
+  "paragraphs": [
+   "Norsk helsenett utvikler og drifter nasjonale e-helseløsninger som helsenorge.no og kjernejournal.",
+   "Vi har bistått Norsk helsenett med design av digitale behandlingsplaner i kjernejournal, der helsepersonell lager en helhetlig plan for behandlingen og deler den med andre behandlere og pasienten. Vi har også designet tjenester for innbyggerne på helsenorge.no, prototyper for Helsenettet.no og legemiddelmodulen SFM."
+  ],
+  "image": "/img/cases/norsk-helsenett-nasjonale-e-helselosninger.webp",
+  "productLink": "https://www.nhn.no",
+  "group": "Helse",
+  "industry": "Helse",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T17:30:00.000Z"
+ },
+ {
+  "slug": "nrk-tv-apper-for-iphone-ipad-og-apple-tv",
+  "title": "NRK TV – apper for iPhone, iPad og Apple TV",
+  "customer": "NRK",
+  "logo": "/img/kunder/nrk.svg",
+  "paragraphs": [
+   "NRK TV skal nå alle i Norge, på mange plattformer og enheter, med høye krav til universell utforming.",
+   "Vi har hatt ansvaret for den nye appen til Apple TV, skrevet om i Swift, og utviklet deler av appen til iPhone og iPad. Vi har også bidratt i arkitekturen og vedlikeholdt appene til NRK Super og Svar-o-meter."
+  ],
+  "image": "/img/cases/nrk-tv-apper-for-iphone-ipad-og-apple-tv.webp",
+  "productLink": "https://tv.nrk.no",
+  "group": "Media",
+  "industry": "Media og kultur",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:05:00.000Z"
+ },
+ {
+  "slug": "telenor-eget-cms-med-ai-for-redaktorene",
+  "title": "Telenor – eget CMS med AI for redaktørene",
+  "customer": "Telenor",
+  "logo": "/img/kunder/telenor.png",
+  "paragraphs": [
+   "Vi var med på å bygge Gizmo, Telenors eget headless CMS, fra bunnen av for å erstatte Tridion. Redaktørene bruker Gizmo på blant annet telenor.no, Min Bedrift og online.no.",
+   "Vi videreutviklet systemet i flere år, med sidebygger, sanntidsredigering, A/B-testing og segmentering. Vi laget også en første versjon av en AI-assistent med OpenAI, som hjelper redaktørene med titler, tekst og SEO."
+  ],
+  "image": null,
+  "productLink": "https://www.telenor.no",
+  "group": "Telekom",
+  "industry": "Telekom",
+  "ai": "AI i løsningen",
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T14:33:00.000Z"
+ },
+ {
+  "slug": "tet-digital-sanntid-og-reisesok-i-kollektivtrafikken",
+  "title": "Tet Digital – sanntid og reisesøk i kollektivtrafikken",
+  "customer": "Tet Digital (Ruter)",
+  "logo": "/img/kunder/tet-digital.svg",
+  "paragraphs": [
+   "Tet Digital er et teknologiselskap eid av Ruter og flere andre kollektivselskaper, og rundt 80 % av kollektivreisene i Norge går gjennom løsningene deres. Team Reiseinfo henter inn og viser sanntidsdata, kjøretøyposisjoner, stedsdata og reisesøk i appen.",
+   "Vi har bistått teamet i flere år med backendutvikling, teknisk ledelse og teamcoaching. Vi var med da appen gikk fra å være Ruters egen app til en app flere kollektivselskaper kan ta i bruk, og da backend ble skrevet om fra Node til Kotlin. Vi lager også Android-appen billettkontrollørene bruker i Tet Digitals nye system for billettkontroll."
+  ],
+  "image": "/img/cases/tet-digital-sanntid-og-reisesok-i-kollektivtrafikken.webp",
+  "productLink": "https://ruter.no",
+  "group": "Transport og logistikk",
+  "industry": "Transport og mobilitet",
+  "ai": "AI som verktøy",
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:11:00.000Z"
+ },
+ {
+  "slug": "tomra-nye-pantemaskiner",
+  "title": "Tomra – nye pantemaskiner",
+  "customer": "Tomra",
+  "logo": "/img/kunder/tomra.png",
+  "paragraphs": [
+   "Tomra er verdensledende på pantemaskiner. Den nyeste generasjonen pantemaskiner videreutvikles med kassepant og tilpasninger til pantesystemene i Tyskland, Nederland og Østerrike.",
+   "Vi har bistått Tomra med UX og tjenestedesign i flere år: brukerflyt og nytt grensesnitt for maskinene, for både kundene, butikkansatte og teknikerne, designsystemet, og research og brukertester til markedstestene i Tyskland."
+  ],
+  "image": "/img/cases/tomra-nye-pantemaskiner.webp",
+  "productLink": "https://www.tomra.com",
+  "group": "Industri og energi",
+  "industry": "Energi og industri",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T15:05:00.000Z"
+ },
+ {
+  "slug": "digitaliseringsdirektoratet-ny-innboks-i-altinn",
+  "title": "Digitaliseringsdirektoratet – ny innboks i Altinn",
+  "customer": "Digitaliseringsdirektoratet",
+  "logo": "/img/kunder/digitaliseringsdirektoratet.svg",
+  "paragraphs": [
+   "Altinn-innboksen er der innbyggere og virksomheter får meldinger og brev fra det offentlige. Digitaliseringsdirektoratet har redesignet og videreutviklet innboksen.",
+   "Vi hadde designledelsen i teamet, med tjenestedesign og hypotesedrevet design. Vi har også hjulpet Digitaliseringsdirektoratet med å videreutvikle MinID-appen, som gir innbyggere uten BankID en sikker innlogging til offentlige tjenester."
+  ],
+  "image": "/img/cases/digitaliseringsdirektoratet-ny-innboks-i-altinn.webp",
+  "productLink": "https://www.altinn.no",
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T19:45:00.000Z"
+ },
+ {
+  "slug": "eelume-oppdragsplanlegger-for-undervannsroboter",
+  "title": "Eelume – oppdragsplanlegger for undervannsroboter",
+  "customer": "Eelume",
+  "logo": "/img/kunder/eelume.svg",
+  "paragraphs": [
+   "EelumeUX er løsningen operatørene bruker til å planlegge oppdrag på kart, følge telemetri i sanntid og sende kommandoer til Eelumes autonome undervannsroboter. Løsningen kjører offshore på en Raspberry Pi og gjøres nå klar for den første kunden.",
+   "Vi bistår Eelume med hele den tekniske løsningen, fra React og Next.js i frontend til ASP.NET Core i backend, sanntidsdata over SignalR og grensesnittet mot roboten."
+  ],
+  "image": "/img/cases/eelume-oppdragsplanlegger-for-undervannsroboter.webp",
+  "productLink": "https://eelume.com",
+  "group": "Maritim",
+  "industry": "Energi og industri",
+  "ai": "AI som verktøy",
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:11:00.000Z"
+ },
+ {
+  "slug": "ice-min-side-og-ice-appen",
+  "title": "Ice – Min side og ice-appen",
+  "customer": "Ice",
+  "logo": "/img/kunder/ice.png",
+  "paragraphs": [
+   "I Min side og ice-appen får mobilkundene til Ice oversikt over abonnementet, kan bytte abonnement, dele data og betale faktura.",
+   "Vi hadde designledelsen i teamet, med brukerinnsikt, informasjonsarkitektur, brukertesting og designsystem. Vi har også vært tech lead for backendsystemene bak kunde- og salgsløsningene, med API-er som leverte kundedata til over 500 000 brukere."
+  ],
+  "image": "/img/cases/ice-min-side-og-ice-appen.webp",
+  "productLink": "https://www.ice.no",
+  "group": "Telekom",
+  "industry": "Telekom",
+  "ai": null,
+  "services": [
+   "Design",
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:11:00.000Z"
+ },
+ {
+  "slug": "inline-x-digital-testing-av-sikkerhetsventiler",
+  "title": "Inline X – digital testing av sikkerhetsventiler",
+  "customer": "Inline X",
+  "logo": "/img/kunder/inline-x.svg",
+  "paragraphs": [
+   "Inline X lager maskinvare og programvare for testing av sikkerhetsventiler på olje- og gassanlegg, i verksteder og i prosessindustrien. Kundene er blant andre Equinor, Aker og SLB.",
+   "Vi har vært med i flere år, med utviklere, designere, prosjektleder og tech lead. Vi har bygget en app som fungerer uten nett offshore, og InlineX Stream, som kobler seg til testutstyret over Bluetooth. Designerne våre har jobbet med produktstrategi og et ekspertsystem for ventilteknikerne."
+  ],
+  "image": "/img/cases/inline-x-digital-testing-av-sikkerhetsventiler.webp",
+  "productLink": "https://www.inlinex.com/",
+  "group": "Startups og scaleups",
+  "industry": "Energi og industri",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:11:00.000Z"
+ },
+ {
+  "slug": "kilter-ax-1-roboten-som-finner-ugress",
+  "title": "Kilter AX-1 – roboten som finner ugress",
+  "customer": "Kilter",
+  "logo": "/img/kunder/kilter.png",
+  "paragraphs": [
+   "Kilter har utviklet AX-1, en selvkjørende robot som bruker kunstig intelligens til å finne ugress med millimeterpresisjon og treffe det med enkeltdråper ugressmiddel. Dermed slipper nytteplantene og jorda å bli sprøytet. Ifølge Kilter tyder forsøk på 95 % mindre sprøytemidler og 35 % større avling.",
+   "Vi bisto Kilter med maskinlæring og MLOps, med blant annet PyTorch og TensorRT."
+  ],
+  "image": "/img/cases/kilter-ax-1-roboten-som-finner-ugress.webp",
+  "productLink": "https://www.kiltersystems.com/ax1",
+  "group": "AI",
+  "industry": "Landbruk og skog",
+  "ai": "AI i løsningen",
+  "services": [
+   "Utvikling",
+   "Data og AI"
+  ],
+  "edited": "2026-10-16T13:36:00.000Z"
+ },
+ {
+  "slug": "oda-logistikkplattform-for-dagligvarer-pa-nett",
+  "title": "Oda – logistikkplattform for dagligvarer på nett",
+  "customer": "Oda",
+  "logo": "/img/kunder/oda.svg",
+  "paragraphs": [
+   "Oda selger dagligvarer på nett og leverer hjem til kundene, med sin egen plattform for lager og logistikk.",
+   "Vi var med på å utvikle den nye logistikkplattformen da Oda skulle skalere og ekspandere til nye markeder, ledet overgangen til hendelsesdrevet arkitektur og laget nye iOS- og Android-apper for lagrene."
+  ],
+  "image": "/img/cases/oda-logistikkplattform-for-dagligvarer-pa-nett.webp",
+  "productLink": "https://oda.com",
+  "group": "Handel",
+  "industry": "Handel og forbruker",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:32:00.000Z"
+ },
+ {
+  "slug": "strim-samler-alle-dine-strommetjenester",
+  "title": "Strim – samler alle dine strømmetjenester",
+  "customer": "RiksTV",
+  "logo": "/img/kunder/rikstv.png",
+  "paragraphs": [
+   "Våre utviklere var med å bygge appene for iPhone, iPad og Apple TV for den nye strømmetjenesten Strim. Strim er for folk som har kuttet ut lineær TV, og ønsker å samle strømmeabonnementene i én tjeneste.",
+   "Vi var med fra konseptfasen til lansering. Fordi vi allerede hadde vært med å bygge de andre appene til RiksTV, fikk vi på kort tid opp et produkt som støttet seg på de eksisterende løsningene. Dette skapte også gode synergier mellom RiksTV og Strim, gjennom at man kan gjøre forbedringer på begge tjenester samtidig. Strim ble en snakkis i bransjen og ble godt mottatt av kundene."
+  ],
+  "image": "/img/cases/strim-samler-alle-dine-strommetjenester.webp",
+  "productLink": "https://www.strim.no/",
+  "group": "Media",
+  "industry": "Media og kultur",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T14:34:00.000Z"
+ },
+ {
+  "slug": "slb-beslutningsstotte-for-geologer",
+  "title": "SLB – beslutningsstøtte for geologer",
+  "customer": "SLB",
+  "logo": "/img/kunder/slb.png",
+  "paragraphs": [
+   "Agile Reservoir Modeling (ARM) er SLBs verktøy for å forstå usikkerhet og risiko i leting etter olje og gass. ARM bruker AI og skyen til å gjøre analyser som før tok måneder og dager, på timer.",
+   "Vi bisto SLB med utviklingen av ARM for Geologists, verktøyene geologene bruker til å utforske usikkerheten, og med Petrel, SLBs plattform for undergrunnsanalyse."
+  ],
+  "image": "/img/cases/slb-beslutningsstotte-for-geologer.webp",
+  "productLink": "https://www.slb.com",
+  "group": "Industri og energi",
+  "industry": "Energi og industri",
+  "ai": "AI i løsningen",
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T17:30:00.000Z"
+ },
+ {
+  "slug": "storebrand-digitalt-skadeoppgjor-og-pensjon",
+  "title": "Storebrand – digitalt skadeoppgjør og pensjon",
+  "customer": "Storebrand",
+  "logo": "/img/kunder/storebrand.svg",
+  "paragraphs": [
+   "Storebrand fornyer hele den digitale prosessen for å melde og behandle skader på tvers av forsikringsproduktene. Målet er at flere saker kan behandles automatisk, og at kundene får en bedre opplevelse.",
+   "Vi bisto Storebrand med UX-ledelse og tjenestedesign i Team Claims, og med design av selvbetjente pensjonsløsninger for web og app da Storebrand fikk nytt designsystem og slo sammen pensjonstjenestene med Kron."
+  ],
+  "image": "/img/cases/storebrand-digitalt-skadeoppgjor-og-pensjon.webp",
+  "productLink": "https://www.storebrand.no",
+  "group": "Finans og forsikring",
+  "industry": "Finans og forsikring",
+  "ai": "AI utforsket",
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T15:25:00.000Z"
+ },
+ {
+  "slug": "unilabs-laboratorieanalyser-rett-fra-journalsystemet",
+  "title": "Unilabs – laboratorieanalyser rett fra journalsystemet",
+  "customer": "Unilabs",
+  "logo": "/img/kunder/unilabs.svg",
+  "paragraphs": [
+   "Unilabs ville gjøre det enklere for legekontorer å bestille laboratorieanalyser, uten manuell registrering og egne innlogginger.",
+   "Vi bisto Unilabs med design, arkitektur og utvikling av UniConnect, fra konsept til produksjon. UniConnect kjører på PC-en på legekontoret, kjenner igjen journalsystemet og henter pasientinformasjonen, slik at rekvisisjonen opprettes automatisk på tvers av ulike journalsystemer."
+  ],
+  "image": "/img/cases/unilabs-laboratorieanalyser-rett-fra-journalsystemet.webp",
+  "productLink": "https://unilabs.no",
+  "group": "Helse",
+  "industry": "Helse",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T15:25:00.000Z"
+ },
+ {
+  "slug": "aidn-nytt-journalsystem-for-kommunehelsetjenesten",
+  "title": "Aidn – nytt journalsystem for kommunehelsetjenesten",
+  "customer": "Aidn",
+  "logo": "/img/kunder/aidn.svg",
+  "paragraphs": [
+   "Aidn bygger et pasientjournal- og samhandlingssystem for den kommunale helsetjenesten.",
+   "Vi bisto Aidn med prosjektledelse og tjenestedesign, og med å etablere utviklingsprosesser med faste sprinter, demoer og roadmaps, slik at selskapet kunne nå produktmålene raskere. Vi fulgte også opp pilotkundene med ukentlige møter for å hente inn brukerinnsikt."
+  ],
+  "image": "/img/cases/aidn-nytt-journalsystem-for-kommunehelsetjenesten.webp",
+  "productLink": "https://www.aidn.no",
+  "group": "Startups og scaleups",
+  "industry": "Helse",
+  "ai": null,
+  "services": [
+   "Prosjektledelse og produkt",
+   "Design"
+  ],
+  "edited": "2026-10-15T15:11:00.000Z"
+ },
+ {
+  "slug": "dips-ki-utkast-til-journalnotater",
+  "title": "DIPS KI – utkast til journalnotater",
+  "customer": "DIPS",
+  "logo": "/img/kunder/dips.svg",
+  "paragraphs": [
+   "DIPS KI er en løsning for sykehus som transkriberer og strukturerer samtaler med pasienter, og lager utkast til journalnotater. Målet er at helsepersonell skal bruke mindre tid på dokumentasjon. Klinikeren kvalitetssikrer og godkjenner alltid innholdet før det lagres i journalen.",
+   "Vi bisto KI-teamet i DIPS med frontend og backend, blant annet innlogging og sikkerhet med HelseID og funksjonene basert på språkmodeller: transkripsjon, prompt engineering og evaluering av modellkvalitet."
+  ],
+  "image": "/img/cases/dips-ki-utkast-til-journalnotater.webp",
+  "productLink": "https://dips-ki.no/",
+  "group": "AI",
+  "industry": "Helse",
+  "ai": "AI i løsningen",
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-19T17:49:00.000Z"
+ },
+ {
+  "slug": "gibson-shipbrokers-ekspertsystem-for-skipsmeglere",
+  "title": "Gibson Shipbrokers – ekspertsystem for skipsmeglere",
+  "customer": "Gibson Shipbrokers",
+  "logo": "/img/kunder/gibson-shipbrokers.svg",
+  "paragraphs": [
+   "Gibson er et skipsmeglerselskap med kontorer i London, Houston, Hong Kong og Singapore. Propel samler skip, last, avtaler, kjøp og salg, skipsbevegelser og markedstrender i én plattform for meglerne og analytikerne.",
+   "Vi hadde designledelsen og prosjektledelsen da Propel ble laget fra bunnen av, etter en forstudie der vi kartla hvordan meglerne jobbet. Propel samler det som før lå i flere systemer, og frigjør tid som gikk med til utdatert programvare."
+  ],
+  "image": null,
+  "productLink": "https://www.gibsons.co.uk",
+  "group": "Maritim",
+  "industry": "Maritim og shipping",
+  "ai": null,
+  "services": [
+   "Design",
+   "Prosjektledelse og produkt"
+  ],
+  "edited": "2026-10-15T14:36:00.000Z"
+ },
+ {
+  "slug": "no-isolation-komp-i-helsetjenesten",
+  "title": "No Isolation – Komp i helsetjenesten",
+  "customer": "No Isolation",
+  "logo": null,
+  "paragraphs": [
+   "Komp er en skjerm med én knapp som lar eldre og folk med lite digital erfaring få bilder, meldinger og videosamtaler fra familie og helsepersonell. I forskningsprosjektet BoVel, med Oslo kommune og OsloMet, fikk 300 hjemmeboende eldre Komp for å se om det gir mer sosial kontakt og gjør at de kan bo lenger hjemme.",
+   "Vi bisto No Isolation med tjenestedesign i prosjektet, med intervjuer og brukerreiser for hjemmetjenesten. Senere hjalp vi med å bygge digital fysioterapi inn i Komp Pro og med å innføre et nytt designsystem."
+  ],
+  "image": "/img/cases/no-isolation-komp-i-helsetjenesten.webp",
+  "productLink": "https://www.noisolation.com",
+  "group": "Helse",
+  "industry": "Helse",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T15:25:00.000Z"
+ },
+ {
+  "slug": "skatteetaten-ny-selvbetjening-for-rapportering",
+  "title": "Skatteetaten – ny selvbetjening for rapportering",
+  "customer": "Skatteetaten",
+  "logo": "/img/kunder/skatteetaten.svg",
+  "paragraphs": [
+   "I et nasjonalt prosjekt for å modernisere tjenestene i Altinn lager Skatteetaten en egen plattform for sine tjenester. Teamet lager selvbetjening for tredjepartsrapportering, som blant andre regnskapsførere, banker og organisasjoner bruker.",
+   "Vi hadde ansvar for helhetlig brukeropplevelse, brukertesting, universell utforming og mønstre i designsystemet, og var med på 14 løsninger. For Skatteetaten og Brønnøysundregistrene har vi også utredet hvordan opplysninger om eierskap til aksjer kan rapporteres, lagres og deles på en sikker måte."
+  ],
+  "image": null,
+  "productLink": "https://www.skatteetaten.no",
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T14:32:00.000Z"
+ },
+ {
+  "slug": "yr-en-levende-vaervarsling",
+  "title": "Yr – en levende værvarsling",
+  "customer": "Yr",
+  "logo": "/img/kunder/yr.svg",
+  "paragraphs": [
+   "Utviklere fra oss bidro på teknologien bak den prisvinnende værvisualiseringen i mobilappen til Yr. Vi var med fra konseptfasen og med en «alt kan fikses»-holdning leverte vi en solid og pragmatisk teknisk løsning rigget for de løpende endringene underveis.",
+   "Resultatet ble den nye Yr-appen som fortsatt øker brukermassen sin over hele verden og har 99,99 % feilfrie økter; et solid håndverk som er lett å ta over for utviklere som kommer etter oss."
+  ],
+  "image": "/img/cases/yr-en-levende-vaervarsling.webp",
+  "productLink": "https://www.yr.no/",
+  "group": "Media",
+  "industry": "Media og kultur",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T14:34:00.000Z"
+ },
+ {
+  "slug": "if-fakturaer-og-betaling-i-kundeservice",
+  "title": "If – fakturaer og betaling i kundeservice",
+  "customer": "If",
+  "logo": "/img/kunder/if.svg",
+  "paragraphs": [
+   "If videreutviklet fakturerings- og betalingsløsningene i kundeserviceplattformen Waypoint. Bedriftskunder med mange forsikringer manglet oversikt over fakturaene sine, og det ga mye pågang i kundeservice.",
+   "Vi bisto If med brukeropplevelse og tjenestedesign: intervjuer med kunder og kundebehandlere, workshops, konsepter for både raske forbedringer og mer langsiktige løsninger, og nytt grensesnitt i arbeidsverktøyet til kundeservice."
+  ],
+  "image": null,
+  "productLink": "https://www.if.no",
+  "group": "Finans og forsikring",
+  "industry": "Finans og forsikring",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T13:18:00.000Z"
+ },
+ {
+  "slug": "nrk-nyheter-nyhetsappen-for-iphone",
+  "title": "NRK Nyheter – nyhetsappen for iPhone",
+  "customer": "NRK",
+  "logo": "/img/kunder/nrk.svg",
+  "paragraphs": [
+   "NRK ville ha en helt ny versjon av nyhetsappen for iPhone, med et sterkere visuelt uttrykk.",
+   "Vi bisto NRK med å designe og utvikle den nye appen i Swift, med push-varsler og en egen app for Apple Watch. Vi jobbet tett med designerne og nyhetsredaksjonen, og la vekt på at appen skal fungere godt for blinde og svaksynte. Vi laget også backenden som henter innhold fra NRKs systemer og sender ut push-varslene."
+  ],
+  "image": "/img/cases/nrk-nyheter-nyhetsappen-for-iphone.webp",
+  "productLink": "https://www.nrk.no",
+  "group": "Media",
+  "industry": "Media og kultur",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-16T08:50:00.000Z"
+ },
+ {
+  "slug": "posten-planlegging-av-pakketrafikken-i-norden",
+  "title": "Posten – planlegging av pakketrafikken i Norden",
+  "customer": "Posten",
+  "logo": "/img/kunder/posten.svg",
+  "paragraphs": [
+   "Under pandemien økte pakketrafikken kraftig. Nexus er løsningen Posten bruker til å planlegge linjetrafikken for pakker i Sverige og Danmark, med rundt 30 administrative brukere og 200–300 brukere i produksjonen.",
+   "Vi bisto Posten fra kravspesifikasjon til utvikling og drift av løsningen, blant annet systemet for pakkeleveransene under Black Friday."
+  ],
+  "image": null,
+  "productLink": null,
+  "group": "Transport og logistikk",
+  "industry": "Transport og mobilitet",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T13:19:00.000Z"
+ },
+ {
+  "slug": "sikt-nye-samordna-opptak",
+  "title": "Sikt – nye Samordna opptak",
+  "customer": "Sikt",
+  "logo": "/img/kunder/sikt.png",
+  "paragraphs": [
+   "Samordna opptak håndterer hvert år over 150 000 søkere til universiteter, høgskoler og fagskoler. Sikt lager nå Admissio, den nye løsningen for opptaket, med mer automatisk behandling av søknader og dokumentasjon.",
+   "Vi har ledet designarbeidet i teamet som lager Admissio, og bistår Sikt med utviklingen, med Scala, React og GraphQL. Sammen med UiO og UiB har vi også laget konseptet for nye Studentweb, som rundt 300 000 studenter bruker."
+  ],
+  "image": "/img/cases/sikt-nye-samordna-opptak.webp",
+  "productLink": "https://www.samordnaopptak.no",
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Design",
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T17:30:00.000Z"
+ },
+ {
+  "slug": "spond-flere-lag-i-samme-klubb",
+  "title": "Spond – flere lag i samme klubb",
+  "customer": "Spond",
+  "logo": "/img/kunder/spond.png",
+  "paragraphs": [
+   "Spond gjør det enklere å organisere lag, grupper og fritidsaktiviteter, særlig i breddeidretten. Med Spond Club kan klubbene samle alle lagene sine på ett sted.",
+   "Vi bisto Spond med design av funksjoner som får flere lag i samme klubb til å ta i bruk Spond, rettet mot det britiske markedet. Tidligere hjalp vi Spond med å forbedre utviklingsprosessene da selskapet vokste raskt."
+  ],
+  "image": "/img/cases/spond-flere-lag-i-samme-klubb.webp",
+  "productLink": "https://www.spond.com",
+  "group": "Startups og scaleups",
+  "industry": "Teknologi og SaaS",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T14:48:00.000Z"
+ },
+ {
+  "slug": "sportai-open-videoanalyse-med-ai",
+  "title": "SportAI Open – videoanalyse med AI",
+  "customer": "SportAI",
+  "logo": "/img/kunder/sportai.svg",
+  "paragraphs": [
+   "SportAI bruker computer vision og kunstig intelligens til å analysere spill, teknikk og strategi i racketsport som tennis, padel og pickleball. Tidligere solgte selskapet API-ene sine til andre aktører. Nå ville de lage en egen tjeneste for spillerne.",
+   "Vi hjalp SportAI med å forme Open, en plattform der spillerne analyserer egne videoer med AI. Arbeidet handlet om brukerinnsikt, målgruppe, product-market fit og UI-mønstre, slik at produktet traff behovene til spillerne."
+  ],
+  "image": "/img/cases/sportai-open-videoanalyse-med-ai.webp",
+  "productLink": "https://open.sportai.com",
+  "group": "AI",
+  "industry": "Teknologi og SaaS",
+  "ai": "AI i løsningen",
+  "services": [
+   "Design",
+   "Arkitektur og rådgivning"
+  ],
+  "edited": "2026-10-19T17:49:00.000Z"
+ },
+ {
+  "slug": "entur-felles-plattform-for-kollektivselskapene",
+  "title": "Entur – felles plattform for kollektivselskapene",
+  "customer": "Entur",
+  "logo": "/img/kunder/entur.svg",
+  "paragraphs": [
+   "Entur Partner er plattformen der kollektivselskaper på tvers av kommuner og operatører samarbeider om data, priser, sonebillettering og omsetning, slik at mer kan gjøres selvbetjent.",
+   "Vi bisto Entur med UX-design og designledelse, med onboardingen av nye operatører på tvers av flere team og med tilgjengelighetserklæringen for developer.entur.org."
+  ],
+  "image": null,
+  "productLink": "https://entur.no",
+  "group": "Transport og logistikk",
+  "industry": "Transport og mobilitet",
+  "ai": null,
+  "services": [
+   "Arkitektur og rådgivning",
+   "Design"
+  ],
+  "edited": "2026-10-15T13:19:00.000Z"
+ },
+ {
+  "slug": "finn-no-okende-muligheter",
+  "title": "FINN.no – økende muligheter",
+  "customer": "FINN.no",
+  "logo": "/img/kunder/finn.png",
+  "paragraphs": [
+   "Sammen med FINN.no har vi jobbet med å gjøre konkurransen mellom banker og forsikringsselskap mer åpen og rettferdig. Vi har hjulpet teamet bak FINN Økonomi med å forbedre eksisterende tjenester som lånesøknader for bolig- og billån og forsikringspakker. Målet var å knytte FINN sine brukere til riktig bank eller forsikringsselskap, slik at både brukere og partnere opplever FINN.no som en smart og effektiv markedsplass.",
+   "Vi har gjort kundereisen enklere, mer brukervennlig og mer transparent, og trafikken på finanstorgene til FINN økte med 38 %."
+  ],
+  "image": "/img/cases/finn-no-okende-muligheter.webp",
+  "productLink": "https://www.finn.no/",
+  "group": "Finans og forsikring",
+  "industry": "Handel og forbruker",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T14:22:00.000Z"
+ },
+ {
+  "slug": "lanekassen-regelverk-portert-med-ki-agenter",
+  "title": "Lånekassen – regelverk portert med KI-agenter",
+  "customer": "Lånekassen",
+  "logo": "/img/kunder/lanekassen.svg",
+  "paragraphs": [
+   "Vi bistår Lånekassen med videreutviklingen av kjernesystemet for saksbehandling av utdanningsstøtte. Søknadene behandles etter et stort regelverk, og rundt 1100 regler ligger fortsatt i eldre applikasjoner som skal over i den moderne C#/.NET-løsningen.",
+   "Sammen med Lånekassen gjør vi porteringen med KI-agenter i GitHub Copilot CLI. Agentene porterer reglene steg for steg i isolerte sandkasser, og de nye applikasjonene kjører parallelt med de gamle for å bekrefte at de gir samme resultat. Den KI-assisterte porteringen har bidratt til at det opprinnelige totalestimatet på prosjektet har blitt mer enn halvert."
+  ],
+  "image": null,
+  "productLink": "https://lanekassen.no",
+  "group": "AI",
+  "industry": "Offentlig sektor",
+  "ai": "AI som verktøy",
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-19T17:49:00.000Z"
+ },
+ {
+  "slug": "take-take-take-sjakk-for-alle",
+  "title": "Take Take Take – sjakk for alle",
+  "customer": "Take Take Take",
+  "logo": "/img/kunder/take-take-take.svg",
+  "paragraphs": [
+   "Take Take Take vil gjøre sjakk tilgjengelig for flere, og til en stor e-sport. Selskapet sender turneringer direkte og har en app og en nettside der man kan følge sjakk live og lese nytt om de største sjakkprofilene.",
+   "Vi bisto Take Take Take med fullstackutvikling da selskapet trengte mer kapasitet for å skalere plattformen raskt, med React Native i appen, React og Next.js på nettsiden og Rust i backend."
+  ],
+  "image": "/img/cases/take-take-take-sjakk-for-alle.webp",
+  "productLink": "https://taketaketake.com",
+  "group": "Spill og læring",
+  "industry": "Handel og forbruker",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-16T08:36:00.000Z"
+ },
+ {
+  "slug": "vgtv-direktesendinger-med-chat-og-artikler",
+  "title": "VGTV – direktesendinger med chat og artikler",
+  "customer": "VGTV",
+  "logo": null,
+  "paragraphs": [
+   "VG ville gjøre direktesendingene på VGTV mer engasjerende på mobil, ved å samle video, chat og artikler i ett grensesnitt.",
+   "Vi bygget webappen fra bunnen av: både delen publikum ser på vg.no og publiseringsverktøyet der redaktørene i VG legger inn innhold. For Schibsted har vi også designet en felles løsning for abonnement og Mine sider på tvers av nyhetsmerkevarene."
+  ],
+  "image": "/img/cases/vgtv-direktesendinger-med-chat-og-artikler.webp",
+  "productLink": "https://www.vg.no",
+  "group": "Media",
+  "industry": "Media og kultur",
+  "ai": null,
+  "services": [
+   "Utvikling",
+   "Design"
+  ],
+  "edited": "2026-10-15T15:10:00.000Z"
+ },
+ {
+  "slug": "dnv-ai-for-maritime-regelverk",
+  "title": "DNV – AI for maritime regelverk",
+  "customer": "DNV",
+  "logo": "/img/kunder/dnv.svg",
+  "paragraphs": [
+   "DNVs Rules & Standards beskriver hvordan skip skal designes, bygges og driftes for å være sikre. Regelverket brukes av skipsdesignere, verft, ingeniører og DNVs egne fagfolk.",
+   "Vi bistår DNV med design av AI-baserte verktøy som skal hjelpe fagpersonene å skrive og kvalitetssikre regler og krav. Arbeidet består av brukerinnsikt, prototyper og testing sammen med fagfolkene som skal bruke verktøyene."
+  ],
+  "image": "/img/cases/dnv-ai-for-maritime-regelverk.webp",
+  "productLink": "https://www.dnv.com/services/ship-classification-fleet-in-service/ruleagent/",
+  "group": "AI",
+  "industry": "Maritim og shipping",
+  "ai": "AI i løsningen",
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-16T13:36:00.000Z"
+ },
+ {
+  "slug": "feltgis-teknologi-moter-skog",
+  "title": "FeltGIS – Teknologi møter skog",
+  "customer": "FeltGIS",
+  "logo": "/img/kunder/feltgis.svg",
+  "paragraphs": [
+   "Sammen med FeltGIS gjør vi arbeidshverdagen til skogsarbeidere lettere. Det første produktet ut på markedet er en «grønn boks» som knytter hogstmaskiner og lastbærermaskiner til hverandre og internett. Denne frigjør skogsarbeideren fra kjedelige oppgaver og de kan fokusere på det de interesserer seg mest for; selve skogsdriften.",
+   "Vi har vært med å utvikle hele den tekniske plattformen til FeltGIS, og vi har utforsket mange spennende idéer og teknologier på vei mot den endelige tekniske løsningen."
+  ],
+  "image": "/img/cases/feltgis-teknologi-moter-skog.webp",
+  "productLink": "https://feltgis.no/",
+  "group": "Startups og scaleups",
+  "industry": "Landbruk og skog",
+  "ai": null,
+  "services": [
+   "Utvikling",
+   "Arkitektur og rådgivning"
+  ],
+  "edited": "2026-10-15T14:13:00.000Z"
+ },
+ {
+  "slug": "vink-aftenpostens-guide-til-oslos-beste-opplevelser",
+  "title": "Vink – Aftenpostens guide til Oslos beste opplevelser",
+  "customer": "Schibsted",
+  "logo": "/img/kunder/schibsted.png",
+  "paragraphs": [
+   "Det tverrfaglige teamet i Vink fungerte som en egen liten startup. De kunne bevege seg fort og tilpasse seg brukerbehov. Vi sørget for skisser, prototyper og testing underveis for å sikre at de traff på brukerbehovene.",
+   "Tjenesten har siden lansering blitt en populær følgesvenn for mange, og har styrket Aftenpostens satsing på restaurant- og utelivsjournalistikk."
+  ],
+  "image": "/img/cases/vink-aftenpostens-guide-til-oslos-beste-opplevelser.webp",
+  "productLink": "https://vink.aftenposten.no/",
+  "group": "Media",
+  "industry": "Media og kultur",
+  "ai": null,
+  "services": [
+   "Design"
+  ],
+  "edited": "2026-10-15T13:21:00.000Z"
+ },
+ {
+  "slug": "sjofartsdirektoratet-digitale-sertifikater-for-sjofolk",
+  "title": "Sjøfartsdirektoratet – digitale sertifikater for sjøfolk",
+  "customer": "Sjøfartsdirektoratet",
+  "logo": "/img/kunder/sjofartsdirektoratet.svg",
+  "paragraphs": [
+   "Sjøfartsdirektoratet utsteder rundt 20 000 sertifikater og 8 000 påtegninger i året. Team APS erstatter Altinn-skjemaer med direktoratets egne digitale tjenester for sjøfolk.",
+   "Vi bistår Sjøfartsdirektoratet med backendutviklingen. I dag behandles 70 % av sakene automatisk."
+  ],
+  "image": null,
+  "productLink": null,
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T14:36:00.000Z"
+ },
+ {
+  "slug": "arbeidstilsynet-digital-asbesttjeneste",
+  "title": "Arbeidstilsynet – digital asbesttjeneste",
+  "customer": "Arbeidstilsynet",
+  "logo": "/img/kunder/arbeidstilsynet.svg",
+  "paragraphs": [
+   "Virksomheter som skal jobbe med asbest, må ha tillatelse fra Arbeidstilsynet og melde inn hvert oppdrag. I Asbesttjenesten søker de om tillatelse og melder oppdragene digitalt, og Arbeidstilsynet fører registeret.",
+   "Vi bistår Arbeidstilsynet med utviklingen av tjenesten, som er bygget på Altinn 3 og serverless i AWS, med React, Next.js og .NET."
+  ],
+  "image": null,
+  "productLink": "https://www.arbeidstilsynet.no",
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Utvikling"
+  ],
+  "edited": "2026-10-15T14:32:00.000Z"
+ },
+ {
+  "slug": "bokbasen-enklere-system-og-publisering",
+  "title": "Bokbasen – enklere system og publisering",
+  "customer": "Bokbasen",
+  "logo": "/img/kunder/bokbasen.svg",
+  "paragraphs": [
+   "Hos Bokbasen ledet vi et prosjekt med mål om å forenkle flyten mellom forlag, strømmetjenester og nettbutikker over hele landet.",
+   "Gjennom en designprosess som sikret alle på teamet innsikt i brukerbehovene, ble resultatet forbedringer på både kundeflater og internsystemer.",
+   "Ambisjonen er at bibliotekarene får en mer lystbetont hverdag. Og for kundene er målet at det skal være enklere og raskere å finne boken de er på jakt etter eller inspirasjon til neste bok."
+  ],
+  "image": "/img/cases/bokbasen-enklere-system-og-publisering.webp",
+  "productLink": "https://www.bokbasen.no/",
+  "group": "Media",
+  "industry": "Utdanning og forlag",
+  "ai": "AI utforsket",
+  "services": [
+   "Design",
+   "Prosjektledelse og produkt"
+  ],
+  "edited": "2026-10-15T13:20:00.000Z"
+ },
+ {
+  "slug": "artsdatabanken-artsobservasjoner",
+  "title": "Artsdatabanken – Artsobservasjoner",
+  "customer": "Artsdatabanken",
+  "logo": "/img/kunder/artsdatabanken.png",
+  "paragraphs": [
+   "Artsobservasjoner er løsningen der alle kan rapportere funn av arter i Norge. Artsdatabanken utvikler og drifter den for Klima- og miljødepartementet, og dataene brukes hver dag i forvaltning og forskning.",
+   "Vi har bistått Artsdatabanken med teknisk prosessledelse i utviklingen av Artsobservasjoner, og var også prosjektleder for Natur i Norge, samfunnets felles verktøykasse for å beskrive natur."
+  ],
+  "image": null,
+  "productLink": "https://www.artsobservasjoner.no",
+  "group": "Offentlig sektor",
+  "industry": "Offentlig sektor",
+  "ai": null,
+  "services": [
+   "Prosjektledelse og produkt"
+  ],
+  "edited": "2026-10-15T14:32:00.000Z"
+ }
+]

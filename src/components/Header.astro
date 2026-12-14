@@ -1,0 +1,264 @@
+---
+import Bird from './Bird.astro';
+import Wordmark from './Wordmark.astro';
+import Arrow from './Arrow.astro';
+import { groups, cases, jobs, jobId } from '../data/site.js';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const featured = cases.find((c) => c.slug.startsWith('kilter')) ?? cases[0];
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Fink – til forsiden">
+      <Bird class="brand-bird" />
+      <Wordmark class="brand-word" />
+    </a>
+
+    <nav class="nav" aria-label="Hovedmeny">
+      <ul class="nav-list">
+        <li class="nav-item has-menu is-mega" data-menu>
+          <a class="nav-link" href="/oppdrag" aria-current={path === '/oppdrag' ? 'page' : undefined}>Oppdrag</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-oppdrag" data-menu-toggle>
+            <span class="sr-only">Vis undermeny for Oppdrag</span>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="menu menu--mega" id="menu-oppdrag" data-menu-panel>
+            <div class="mega-col">
+              <p class="menu-label">Utforsk etter bransje</p>
+              <ul class="mega-groups">
+                {groups.map((g) => (
+                  <li><a href={`/oppdrag?k=${g.slug}`}><span>{g.name}</span><span class="count">{g.count}</span></a></li>
+                ))}
+              </ul>
+              <a class="link-arrow mega-all" href="/oppdrag">Se alle {cases.length} oppdrag <Arrow /></a>
+            </div>
+            <a class="mega-feature" href={`/oppdrag#${featured.slug}`}>
+              <div class="mega-feature-img"><img src={featured.image} alt="" loading="lazy" width="480" height="360" /></div>
+              <p class="menu-label">Utvalgt oppdrag</p>
+              <p class="mega-feature-title">{featured.title}</p>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><span class="nav-link is-off" aria-disabled="true">Finker</span></li>
+        <li class="nav-item has-menu" data-menu>
+          <a class="nav-link" href="/jobb" aria-current={path === '/jobb' ? 'page' : undefined}>Jobb hos oss</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-jobb" data-menu-toggle>
+            <span class="sr-only">Vis undermeny for Jobb hos oss</span>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="menu menu--list" id="menu-jobb" data-menu-panel>
+            <p class="menu-label">Ledige stillinger</p>
+            <ul class="job-links">
+              {jobs.map((j) => (
+                <li><a href={`/jobb#${jobId(j)}`}><span class="jl-title">{j.title}</span><span class="jl-meta">{j.role[0]} · {j.location[0]}</span></a></li>
+              ))}
+            </ul>
+            <div class="menu-foot">
+              <a class="link-arrow" href="/jobb#lonn">Regn ut lønnen din <Arrow /></a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><span class="nav-link is-off" aria-disabled="true">Trondheim</span></li>
+      </ul>
+    </nav>
+
+    <span class="nav-cta is-off" aria-disabled="true">Håndboka</span>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+      <span class="sr-only">Meny</span>
+      <span class="burger-lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="mobile-panel" id="mobile-menu" data-mobile-panel hidden>
+    <div class="wrap">
+      <ul class="m-list">
+        <li>
+          <details>
+            <summary><span>Oppdrag</span><span class="m-plus" aria-hidden="true"></span></summary>
+            <ul class="m-sub">
+              <li><a href="/oppdrag">Alle oppdrag <span class="count">{cases.length}</span></a></li>
+              {groups.map((g) => (<li><a href={`/oppdrag?k=${g.slug}`}>{g.name} <span class="count">{g.count}</span></a></li>))}
+            </ul>
+          </details>
+        </li>
+        <li><span class="m-link is-off" aria-disabled="true">Finker</span></li>
+        <li>
+          <details>
+            <summary><span>Jobb hos oss</span><span class="m-plus" aria-hidden="true"></span></summary>
+            <ul class="m-sub">
+              <li><a href="/jobb">Jobb hos oss</a></li>
+              {jobs.map((j) => (<li><a href={`/jobb#${jobId(j)}`}>{j.title} <span class="count">{j.location[0]}</span></a></li>))}
+              <li><a href="/jobb#lonn">Lønnskalkulator</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><span class="m-link is-off" aria-disabled="true">Trondheim</span></li>
+        <li><span class="m-link is-off" aria-disabled="true">Håndboka</span></li>
+      </ul>
+      <div class="m-foot">
+        <a class="btn" href="mailto:hei@fink.no">hei@fink.no</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--line); }
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: 24px; position: relative; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand :global(.brand-bird) { width: 40px; height: 38px; transition: transform .5s var(--ease); transform-origin: 30% 80%; }
+  .brand :global(.brand-word) { width: 44px; height: auto; }
+  .brand:hover :global(.brand-bird) { transform: rotate(-8deg); }
+
+  .nav-list { display: flex; align-items: center; gap: 4px; }
+  .nav-item { position: relative; display: flex; align-items: center; }
+  .nav-item.is-mega { position: static; }
+  .nav-link {
+    position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 12px;
+    border-radius: 999px; font-size: .95rem; font-weight: 500; text-decoration: none; color: var(--ink);
+    transition: background .2s, color .2s;
+  }
+  .has-menu .nav-link { padding-right: 4px; }
+  a.nav-link:hover { background: var(--green-100); }
+  .has-menu { border-radius: 999px; transition: background .2s; }
+  .has-menu:hover, .has-menu.is-open { background: var(--green-100); }
+  .has-menu .nav-link:hover { background: transparent; }
+  .nav-link[aria-current="page"]::after {
+    content: ""; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2.5px;
+    border-radius: 50%; background: var(--green-900);
+  }
+  .has-menu .nav-link[aria-current="page"]::after { margin-left: -6px; }
+  .nav-link.is-off { cursor: default; color: var(--ink); }
+  .nav-link.is-off:hover { background: var(--gray); }
+  .nav-caret {
+    width: 26px; height: 40px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; padding: 0; margin-left: -2px; border-radius: 999px;
+  }
+  .nav-caret svg { width: 12px; height: 12px; transition: transform .3s var(--ease); }
+  .has-menu.is-open .nav-caret svg { transform: rotate(180deg); }
+
+  .nav-cta {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-size: .92rem; font-weight: 500; cursor: default;
+    transition: background .25s;
+  }
+  .nav-cta:hover { background: var(--green-900); }
+
+  /* Dropdown panels */
+  .menu {
+    position: absolute; top: calc(100% + 10px);
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
+    box-shadow: 0 30px 60px -30px rgba(31,69,68,.35), 0 2px 6px rgba(33,41,43,.04);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .22s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+    z-index: 60;
+  }
+  .menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover bridge */
+  .has-menu.is-open > .menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .menu-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin-bottom: 12px; }
+
+  .menu--mega { right: var(--gutter); top: calc(100% - 8px); width: min(780px, calc(100vw - 2 * var(--gutter))); padding: 28px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; }
+  .mega-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
+  .mega-groups a {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; margin: 0 -10px; border-radius: 10px; text-decoration: none; font-size: .95rem;
+    transition: background .2s, padding .25s var(--ease);
+  }
+  .mega-groups a:hover { background: var(--sand); }
+  .count { font-size: .78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .mega-all { margin-top: 18px; font-size: .95rem; }
+  .mega-feature { display: block; text-decoration: none; padding: 12px; margin: -12px; border-radius: 20px; transition: background .25s; }
+  .mega-feature:hover { background: var(--sand); }
+  .mega-feature-img { border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; margin-bottom: 14px; background: var(--green-200); }
+  .mega-feature-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .mega-feature:hover .mega-feature-img img { transform: scale(1.04); }
+  .mega-feature .menu-label { margin-bottom: 4px; }
+  .mega-feature-title { font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+
+  .menu--list { left: -20px; width: 380px; padding: 22px; }
+  .job-links a { display: flex; flex-direction: column; padding: 10px 12px; margin: 0 -12px; border-radius: 12px; text-decoration: none; transition: background .2s; }
+  .job-links a:hover { background: var(--blue); }
+  .jl-title { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; }
+  .jl-meta { font-size: .8rem; color: var(--ink-3); }
+  .menu-foot { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 14px; font-size: .95rem; }
+
+  /* Burger / mobile */
+  .burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; place-items: center; }
+  .burger-lines { position: relative; width: 18px; height: 10px; display: block; }
+  .burger-lines i { position: absolute; left: 0; right: 0; height: 1.5px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease), top .35s var(--ease); }
+  .burger-lines i:first-child { top: 0; } .burger-lines i:last-child { top: 8.5px; }
+  .burger[aria-expanded="true"] .burger-lines i:first-child { top: 4.25px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] .burger-lines i:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+  .mobile-panel { border-top: 1px solid var(--line); background: #fff; height: calc(100dvh - var(--header-h)); overflow-y: auto; padding: 12px 0 40px; }
+  .m-list > li { border-bottom: 1px solid var(--line); }
+  .m-list summary, .m-link { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-family: var(--serif); font-size: 1.6rem; cursor: pointer; list-style: none; }
+  .m-list summary::-webkit-details-marker { display: none; }
+  .m-link.is-off { cursor: default; }
+  .m-plus { position: relative; width: 16px; height: 16px; }
+  .m-plus::before, .m-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 7.5px; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease); }
+  .m-plus::after { transform: rotate(90deg); }
+  details[open] .m-plus::after { transform: rotate(0); }
+  .m-sub { padding: 0 0 16px; }
+  .m-sub a { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; text-decoration: none; font-size: 1.02rem; }
+  .m-foot { margin-top: 28px; }
+
+  @media (max-width: 960px) {
+    .nav, .nav-cta { display: none; }
+    .burger { display: grid; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Desktop dropdowns: hover (with intent delay) + click/keyboard
+  const items = [...document.querySelectorAll('[data-menu]')];
+  const closeAll = (except) => items.forEach((it) => { if (it !== except) setOpen(it, false); });
+  function setOpen(it, open) {
+    it.classList.toggle('is-open', open);
+    it.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', String(open));
+  }
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  items.forEach((it) => {
+    let t;
+    it.addEventListener('mouseenter', () => { if (!canHover.matches) return; clearTimeout(t); closeAll(it); setOpen(it, true); });
+    it.addEventListener('mouseleave', () => { if (!canHover.matches) return; clearTimeout(t); t = setTimeout(() => setOpen(it, false), 160); });
+    it.querySelector('[data-menu-toggle]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !it.classList.contains('is-open');
+      closeAll(it); setOpen(it, open);
+      if (open) it.querySelector('[data-menu-panel] a')?.focus({ preventScroll: true });
+    });
+    it.addEventListener('focusout', (e) => { if (!it.contains(e.relatedTarget)) setOpen(it, false); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-menu]')) closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = items.find((it) => it.classList.contains('is-open'));
+    if (open) { setOpen(open, false); open.querySelector('[data-menu-toggle]')?.focus(); }
+    if (burger?.getAttribute('aria-expanded') === 'true') toggleMobile(false);
+  });
+
+  // Mobile panel
+  const burger = document.querySelector('[data-burger]');
+  const panel = document.querySelector('[data-mobile-panel]');
+  function toggleMobile(open) {
+    burger.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }
+  burger?.addEventListener('click', () => toggleMobile(burger.getAttribute('aria-expanded') !== 'true'));
+  panel?.addEventListener('click', (e) => { if (e.target.closest('a')) toggleMobile(false); });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) toggleMobile(false); });
+</script>

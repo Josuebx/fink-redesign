@@ -1,0 +1,15 @@
+---
+import { telHref } from '../data/site.js';
+const { p, showRole = true } = Astro.props;
+---
+<div class="person">
+  <img src={p.img} alt={p.name} width="72" height="84" loading="lazy" decoding="async" />
+  <div>
+    <div class="name">{p.name}</div>
+    {showRole && <div class="role">{p.role}</div>}
+    <div class="contact">
+      <a href={`mailto:${p.email}`}>{p.email}</a>
+      <a href={telHref(p.tel)}>{p.tel}</a>
+    </div>
+  </div>
+</div>

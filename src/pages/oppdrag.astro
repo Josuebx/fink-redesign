@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Bird from '../components/Bird.astro';
+import CaseCard from '../components/CaseCard.astro';
+import Person from '../components/Person.astro';
+import { cases, groups, GROUP_ORDER, people, BOOK_URL } from '../data/site.js';
+
+const sorted = [...cases].sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
+const withAi = cases.filter((c) => c.ai).length;
+---
+<Base title="Oppdrag – Fink" description="Et utvalg av oppdragene vi har gjort for kunder i offentlig sektor, finans, helse, media, maritim og mer.">
+  <section class="o-hero">
+    <div class="wrap o-hero-grid">
+      <div>
+        <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Forside</a><span aria-hidden="true">/</span><span>Oppdrag</span></nav>
+        <h1 class="display">Oppdrag</h1>
+        <p class="lead">Ikke for å bruse med fjæra, men her er noen av jobbene vi har gjort – fra AI i helsevesenet til roboter som finner ugress.</p>
+      </div>
+      <dl class="o-stats">
+        <div><dd>{cases.length}</dd><dt>utvalgte oppdrag</dt></div>
+        <div><dd>{groups.length}</dd><dt>bransjer</dt></div>
+        <div><dd>{withAi}</dd><dt>med AI i løsningen eller arbeidet</dt></div>
+      </dl>
+      <Bird class="o-bird" strokeWidth={0.8} />
+    </div>
+  </section>
+
+  <section class="o-list">
+    <div class="filters-bar" data-filters-bar>
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Velg kategori">
+          <button type="button" class="f-chip" data-filter="alle" aria-pressed="true">Alle <span>{cases.length}</span></button>
+          {groups.map((g) => (
+            <button type="button" class="f-chip" data-filter={g.slug} data-name={g.name} aria-pressed="false">{g.name} <span>{g.count}</span></button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="result" aria-live="polite" data-result>Viser alle {cases.length} oppdrag</p>
+      <div class="grid" data-grid>
+        {sorted.map((c, i) => (
+          <CaseCard c={c} index={i} mode="expand" class={`g-${groups.find((g) => g.name === c.group)?.slug}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight o-cta-sec">
+    <div class="wrap">
+      <div class="o-cta">
+        <div>
+          <h2 class="h2">Har du et lignende prosjekt?</h2>
+          <p class="lead">Vi har alltid tid til en prat. Mats og Thomas hjelper deg å forstå behovet og finne de rette folka.</p>
+          <a class="btn" href={BOOK_URL} target="_blank" rel="noopener">Book et møte <Arrow /></a>
+        </div>
+        <div class="o-cta-people">
+          <Person p={people.mats} />
+          <Person p={people.thomasR} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .o-hero { padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 5vw, 64px); }
+  .o-hero-grid { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+  .crumbs { display: flex; gap: 8px; font-size: .88rem; color: var(--ink-3); margin-bottom: 24px; }
+  .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .o-hero .lead { margin-top: 24px; max-width: 54ch; }
+  .o-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; position: relative; z-index: 1; }
+  .o-stats > div { background: var(--sand); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .o-stats dd { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1; color: var(--green-900); }
+  .o-stats dt { font-size: .85rem; color: var(--ink-3); line-height: 1.35; }
+  .o-hero :global(.o-bird) { position: absolute; right: 0; top: -40px; width: 180px; height: auto; color: var(--green-900); opacity: .08; pointer-events: none; }
+
+  .o-list { background: var(--sand); padding-bottom: clamp(64px, 8vw, 120px); }
+  .filters-bar { position: sticky; top: var(--header-h); z-index: 20; background: var(--sand); padding: 18px 0; border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+  .filters-bar.is-stuck { border-bottom-color: rgba(33,41,43,.1); box-shadow: 0 12px 24px -20px rgba(33,41,43,.25); }
+  .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .f-chip {
+    flex: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px;
+    background: #fff; border: 1px solid rgba(33,41,43,.12); cursor: pointer; font-size: .9rem; white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s, transform .2s;
+  }
+  .f-chip span { font-size: .75rem; color: var(--ink-3); transition: color .2s; }
+  .f-chip:hover { border-color: var(--green-900); }
+  .f-chip[aria-pressed="true"] { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+  .f-chip[aria-pressed="true"] span { color: rgba(255,255,255,.7); }
+  .f-chip:active { transform: scale(.97); }
+  .result { font-size: .9rem; color: var(--ink-3); margin: 28px 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+  .grid :global(.case.is-hidden) { display: none; }
+  .grid :global(.case.is-entering) { animation: cardIn .5s var(--ease) both; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .o-cta-sec { padding-top: clamp(64px, 8vw, 112px); }
+  .o-cta { background: var(--green-100); border-radius: var(--r-xl); padding: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .o-cta .lead { margin: 18px 0 28px; max-width: 46ch; }
+  .o-cta-people { display: grid; gap: 20px; background: #fff; border-radius: var(--r-lg); padding: 28px; }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } .o-hero-grid { grid-template-columns: 1fr; } .o-cta { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .o-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .o-stats > div { padding: 14px; }
+    .o-stats dt { font-size: .75rem; }
+  }
+</style>
+
+<script>
+  const chips = [...document.querySelectorAll('[data-filter]')];
+  const cards = [...document.querySelectorAll('[data-grid] .case')];
+  const result = document.querySelector('[data-result]');
+  const bar = document.querySelector('[data-filters-bar]');
+
+  function apply(key, { push = true, animate = true } = {}) {
+    const chip = chips.find((c) => c.dataset.filter === key) ?? chips[0];
+    key = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    let n = 0;
+    cards.forEach((card) => {
+      const show = key === 'alle' || card.classList.contains(`g-${key}`);
+      card.classList.toggle('is-hidden', !show);
+      card.classList.remove('is-entering');
+      if (show) {
+        n++;
+        if (animate) { void card.offsetWidth; card.classList.add('is-entering'); card.style.animationDelay = `${Math.min(n, 9) * 30}ms`; }
+      }
+    });
+    result.textContent = key === 'alle' ? `Viser alle ${n} oppdrag` : `Viser ${n} oppdrag innen ${chip.dataset.name}`;
+    chip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: animate ? 'smooth' : 'auto' });
+    if (push) {
+      const url = new URL(location.href);
+      key === 'alle' ? url.searchParams.delete('k') : url.searchParams.set('k', key);
+      url.hash = '';
+      history.replaceState(null, '', url);
+    }
+  }
+  chips.forEach((c) => c.addEventListener('click', () => {
+    apply(c.dataset.filter);
+    const top = document.querySelector('.o-list').getBoundingClientRect().top + window.scrollY - 76;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+  }));
+
+  // Expand / collapse "Les mer"
+  document.querySelectorAll('[data-more]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.case');
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      card.classList.toggle('is-open', open);
+      btn.querySelector('[data-label]').textContent = open ? 'Vis mindre' : 'Les mer';
+    });
+  });
+
+  // Initial state from ?k= and #slug (deep links from menu / landing)
+  const params = new URLSearchParams(location.search);
+  apply(params.get('k') || 'alle', { push: false, animate: false });
+  if (location.hash.length > 1) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target?.classList.contains('case')) {
+      if (target.classList.contains('is-hidden')) apply('alle', { push: false, animate: false });
+      target.querySelector('[data-more]')?.click();
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    }
+  }
+
+  // Sticky filter shadow
+  if (bar) {
+    const io = new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectionRatio < 1), { rootMargin: '-77px 0px 0px 0px', threshold: [1] });
+    io.observe(bar);
+  }
+</script>

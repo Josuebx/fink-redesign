@@ -1,0 +1,65 @@
+[
+ {
+  "title": "Atten",
+  "text": "Atten startet som en app for golfgjengen min. Vi spilte en kveld hver tredje uke igjennom høsten på simulator, og den som vinner tabellen får \"masterjakka\". Nå har det blitt til en ekte iPhone-app.",
+  "link": "https://apps.apple.com/no/app/atten/id6820031728",
+  "maker": "Thomas Rostad",
+  "image": "/img/hobby/atten.webp"
+ },
+ {
+  "title": "Boktyven",
+  "text": "Boktyven er en norsk prissammenligningstjeneste med over 60 000 bøker, hvor du enkelt kan sammenligne priser fra ulike bokhandlere og opprette prisvarsler.",
+  "link": "https://boktyven.no",
+  "maker": "Morten Dischington Carlsson",
+  "image": "/img/hobby/boktyven.webp"
+ },
+ {
+  "title": "Gutty",
+  "text": "Når magen styrer dagen, kan det være vanskelig å vite hva som faktisk spiller inn. Gutty er laget for alle med IBD, IBS og andre fordøyelsessrelaterte plager. Du logger dagsform, mat, aktivitet, symptomer og medisiner med noen få trykk. Etter hvert ser du mønstre i hva som henger sammen med gode og tyngre dager, og hvordan symptomene utvikler seg over tid.",
+  "link": "https://apps.apple.com/no/app/gutty/id6824206395?l=nb",
+  "maker": "Øyvind Pedersen",
+  "image": "/img/hobby/gutty.webp"
+ },
+ {
+  "title": "Hyttevarsel",
+  "text": "Få beskjed når DNT-hytta blir ledig. Velg hytte og datoer. Vi følger med på avbestillinger og sender push-varsel med det samme noe blir ledig. Bookingen gjør du hos DNT med ett trykk.",
+  "link": "https://turisthyttevarsel.no",
+  "maker": "Christian Vinterly",
+  "image": "/img/hobby/hyttevarsel.webp"
+ },
+ {
+  "title": "Kos Albert",
+  "text": "Et klikkerspill om Albert, en liten svart terrier som vil ha kos. Kjøp klø-fingre, naboer og kosmiske kløhender, jakt gylne godbiter og send ham tilbake til valpelivet for å begynne på nytt.",
+  "link": "https://kos-albert.pages.dev",
+  "maker": "Thomas Rostad",
+  "image": "/img/hobby/kos-albert.webp"
+ },
+ {
+  "title": "Meao Store",
+  "text": "Er vi den første offisielle kattebutikken? Det ser i hvert fall slik ut. Derfor startet vi Meao, en butikk som ønsker å tilby flere spennende, vakre, funksjonelle, varierte og rimelige produkter som i dag ikke finnes på det norske markedet, eller som rett og slett blir oversett.",
+  "link": "https://www.meaostore.no",
+  "maker": "Manisa Sanurklang",
+  "image": "/img/hobby/meao-store.webp"
+ },
+ {
+  "title": "Meglerkast",
+  "text": "Hvor langt er egentlig et steinkast? Ifølge eiendomsmeglere, alt fra 10 meter til 3,7 km tydeligvis.",
+  "link": "https://meglerkast.no",
+  "maker": "Ole Magnus Urdahl",
+  "image": "/img/hobby/meglerkast.webp"
+ },
+ {
+  "title": "Selskapsdata",
+  "text": "Regnskap, roller, eiere og hendelser for norske selskap, med data fra Brønnøysundregistrene og Skatteetaten. Følg selskaper og få varsel når de leverer nytt regnskap eller får nytt styre, på nett og i appene for iPhone og Android.",
+  "link": "https://selskapsdata.com",
+  "maker": "Christian Vinterly",
+  "image": "/img/hobby/selskapsdata.webp"
+ },
+ {
+  "title": "YILI",
+  "text": "YILI er et designmerke fra Oslo. Vi skaper smykker, keramikk og duftlys inspirert av riskornets enkle, men unike form. Gjennom varmt, minimalistisk design løfter vi frem skjønnheten i det vi ofte overser, og gir den et uttrykk av kjærlighet og nærhet. Med et lite riskorn som utgangspunkt inviterer vi deg til å oppdage det vakre i hverdagens små ting.",
+  "link": "https://yili.no",
+  "maker": "Yi Zeng",
+  "image": "/img/hobby/yili.webp"
+ }
+]

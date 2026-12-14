@@ -1,0 +1,418 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Bird from '../components/Bird.astro';
+import Person from '../components/Person.astro';
+import salaries from '../data/salaries.json';
+import { jobs, jobId, people } from '../data/site.js';
+
+const roleTint = { Utvikler: 'var(--blue)', ServiceNow: 'var(--green-100)', Designer: 'var(--red-100)' };
+const roleChip = { Utvikler: 'var(--black-blue, #092f46)', ServiceNow: 'var(--green-900)', Designer: 'var(--brown-900)' };
+const locations = [...new Set(jobs.flatMap((j) => j.location))];
+const defaultYear = 2015;
+const bonuses = [[2017, '100 000'], [2018, '118 000'], [2019, '100 000'], [2020, '95 000'], [2021, '111 000'], [2022, '105 000'], [2023, '3 500'], [2024, '30 000']];
+
+const perks = [
+  ['Åpen lønn', 'Alle i selskapet vet hva de andre tjener. Du slipper å forhandle.'],
+  ['5 % pensjon', 'Innskuddspensjonsordning hos Gjensidige.'],
+  ['Helseforsikring', 'For deg, inkludert bruk av Dr.Dropin-appen.'],
+  ['Utstyr du velger', 'PC/Mac inntil 50 000 kr og telefon inntil 20 000 kr.'],
+  ['Internett og mobil', 'Inntil 500 kr per måned for hver av dem.'],
+  ['5–6 uker ferie', 'Du velger selv mellom ferie og ekstra provisjonslønn.'],
+  ['Bloggbonus', '5 000 kr for et blogginnlegg der du deler det du kan.'],
+  ['Fagturer i flokk', 'Hele selskapet har reist sammen til Finse, Italia og Island.'],
+];
+const gallery = ['slider_2', 'kompetanseutvikling', 'slider_4', 'middag', 'slider_6', 'workshop_2'];
+---
+<Base title="Jobb hos oss – Fink" description="Klar for nytt rede? Se ledige stillinger i Fink Oslo og Trondheim, og regn ut hva du kan tjene.">
+  <!-- HERO -->
+  <section class="j-hero">
+    <div class="wrap j-hero-grid">
+      <div class="j-copy">
+        <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Forside</a><span aria-hidden="true">/</span><span>Jobb hos oss</span></nav>
+        <h1 class="display">Klar for nytt rede?</h1>
+        <p class="lead">Hos oss finner du en gjeng nerder som elsker det vi gjør. Fink er laget av de ansatte, for de ansatte. Det skal være hyggelig å jobbe i Fink.</p>
+        <div class="j-actions">
+          <a class="btn" href="#stillinger">Se {jobs.length} ledige stillinger <Arrow dir="down" /></a>
+          <a class="btn btn--ghost" href="#lonn">Regn ut lønnen din</a>
+        </div>
+      </div>
+      <div class="j-media">
+        <img class="j-img-a" src="/img/photos/ansettelse.webp" alt="Tre Finker som går gjennom Oslo sentrum" width="900" height="1212" fetchpriority="high" />
+        <img class="j-img-b" src="/img/photos/breakfast.webp" alt="Fredagsfrokost i Fink" width="600" height="600" />
+      </div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section class="section bg-sand" id="stillinger">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ledige stillinger</span>
+          <h2 class="h2">Bli med i flokken</h2>
+        </div>
+        <div class="seg" role="group" aria-label="Filtrer på sted">
+          <button type="button" aria-pressed="true" data-loc="alle">Alle</button>
+          {locations.map((l) => <button type="button" aria-pressed="false" data-loc={l}>{l}</button>)}
+        </div>
+      </div>
+
+      <div class="jobs">
+        {jobs.map((j) => (
+          <article class="job" id={jobId(j)} data-job-loc={j.location[0]} style={`--tint:${roleTint[j.role[0]] ?? 'var(--brown-100)'}`}>
+            <div class="job-tags">
+              <span class="tag-dark" style={`background:${roleChip[j.role[0]] ?? 'var(--ink)'}`}>{j.role[0]}</span>
+              <span class="tag-light">{j.location[0]}</span>
+            </div>
+            <h3 class="h3">{j.title}</h3>
+            <p>{j.introduction}</p>
+            <a class="btn btn--ghost job-btn" href={`https://www.fink.no/jobb/${j.id}`} target="_blank" rel="noopener">Les mer og søk <Arrow dir="out" /><span class="sr-only"> (åpnes i ny fane)</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SALARY -->
+  <section class="section" id="lonn">
+    <div class="wrap lonn-grid">
+      <div class="lonn-copy">
+        <span class="eyebrow">Lønn</span>
+        <h2 class="h2">Lei av å forhandle på lønnen din?</h2>
+        <p class="lead">Det lønner seg å betale folk det de fortjener. Derfor har vi over gjennomsnittet gode og rettferdige betingelser – og to lønnsmodeller. Noe for enhver!</p>
+        <ul class="lonn-points">
+          <li><strong>Provisjonslønn:</strong> 65 % av det du fakturerer, med trekk for arbeidsgiveravgift og pensjon. Garantilønn på 50 000 kr/måned mellom oppdrag.</li>
+          <li><strong>Fastlønn:</strong> Tar utgangspunkt i uteksamineringsåret ditt og justeres 1. januar hvert år. 30 % av overskuddet deles likt som bonus.</li>
+        </ul>
+      </div>
+
+      <div class="calc" data-calc>
+        <div class="tabs" role="tablist" aria-label="Lønnsmodell">
+          <button role="tab" id="tab-prov" aria-controls="panel-prov" aria-selected="true" tabindex="0">Provisjonslønn</button>
+          <button role="tab" id="tab-fast" aria-controls="panel-fast" aria-selected="false" tabindex="-1">Fastlønn</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-prov" aria-labelledby="tab-prov">
+          <div class="field">
+            <label for="rate">Din timespris</label>
+            <div class="field-row">
+              <input type="range" id="rate-range" min="800" max="2000" step="10" value="1500" aria-label="Timespris, glidebryter" />
+              <div class="num"><input type="number" id="rate" min="0" max="5000" step="10" value="1500" inputmode="numeric" /><span>kr/t</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hours">Antall timer pr år</label>
+            <div class="field-row">
+              <input type="range" id="hours-range" min="1000" max="1950" step="10" value="1730" aria-label="Timer per år, glidebryter" />
+              <div class="num"><input type="number" id="hours" min="0" max="3000" step="10" value="1730" inputmode="numeric" /><span>timer</span></div>
+            </div>
+          </div>
+          <div class="out">
+            <p class="out-label">Din provisjonslønn</p>
+            <p class="out-value"><output id="prov-out" for="rate hours">1 416 247</output> kr</p>
+            <p class="out-sub">≈ <span id="prov-month">118 021</span> kr i måneden</p>
+          </div>
+          <p class="fine">Provisjonslønnen din er basert på 65 % av det du fakturerer, med trekk for arbeidsgiveravgift og pensjon.<br />* Garantilønn på 50 000 kr/måned mellom oppdrag.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-fast" aria-labelledby="tab-fast" hidden>
+          <div class="field">
+            <label for="year">Eksamensår</label>
+            <div class="field-row">
+              <input type="range" id="year" min={salaries[0].year} max={salaries.at(-1).year} step="1" value={defaultYear} />
+              <div class="num num--year"><output id="year-out" for="year">{defaultYear}</output></div>
+            </div>
+          </div>
+          <div class="out">
+            <p class="out-label">Årslønn</p>
+            <p class="out-value"><output id="fast-out" for="year">1 049 220</output> kr</p>
+            <p class="out-sub" id="fast-diff">Dette er en lønnsøkning på 56 220 kr fra i fjor</p>
+            <p class="out-bonus">+ Bonus kommer i tillegg</p>
+          </div>
+          <div class="bonus">
+            <p class="fine">Våre siste bonuser – utbetalt likt til alle, uavhengig av stilling eller ansiennitet (Oslo)</p>
+            <ul>{bonuses.map(([y, b]) => <li><span>{y}</span><strong>{b}</strong></li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS -->
+  <section class="section bg-blue perks-sec">
+    <Bird class="perks-bird" strokeWidth={0.7} />
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Goder</span>
+          <h2 class="h2">Det skal være hyggelig å jobbe i Fink</h2>
+        </div>
+      </div>
+      <ul class="perks">
+        {perks.map(([t, d], i) => (
+          <li class="perk"><span class="perk-n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- LIFE -->
+  <section class="section">
+    <div class="wrap life">
+      <div class="life-copy">
+        <span class="eyebrow">Hverdagen</span>
+        <h2 class="h2">Folka er grunnen til at folk blir</h2>
+        <p class="lead">Enkel forskning viser at folka i Fink velger å jobbe i Fink på grunn av folka. Vi treffes ofte selv om vi jobber hos forskjellige kunder – middag på en fin restaurant, etter-jobb-pils, morgentrim eller fredagsfrokost.</p>
+        <p class="life-p">Vi har felles fagkvelder og faggrupper for design og utvikling, der vi diskuterer fag, sparrer, har talks og gjør hyggelige ting.</p>
+      </div>
+      <div class="gallery">
+        {gallery.map((g, i) => <img class={`gi gi-${i}`} src={`/img/photos/${g}.webp`} alt="" loading="lazy" decoding="async" width="600" height="700" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="process">
+        <div class="process-head">
+          <span class="eyebrow">Ansettelsesprosessen</span>
+          <h2 class="h2">Slik blir du en Finker</h2>
+        </div>
+        <div class="tracks">
+          <div class="track-col">
+            <h3 class="h3">Som utvikler</h3>
+            <ol>
+              <li><strong>Bli kjent.</strong> Et møte med daglig leder som forteller hva Fink er, og blir litt bedre kjent med deg.</li>
+              <li><strong>Teknisk intervju.</strong> Du møter to av våre ansatte og løser en oppgave sammen – for å se hvordan du tenker og jobber med andre.</li>
+            </ol>
+          </div>
+          <div class="track-col">
+            <h3 class="h3">Som designer</h3>
+            <ol>
+              <li><strong>En uformell prat.</strong> Over en kaffe eller på telefon med lederen for designerne.</li>
+              <li><strong>Intervju med case.</strong> Du får en case i forkant og presenterer løsningen for to fra designgruppen.</li>
+              <li><strong>Siste steg.</strong> Er vi en match, møter du daglig leder.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="coffee">
+        <Bird class="coffee-bird" strokeWidth={0.7} />
+        <div class="coffee-copy">
+          <h2 class="h2">Nysgjerrig på redet?</h2>
+          <p class="lead">Ta en kaffe med oss, enten du vil søke nå eller bare bli litt kjent. Vi forteller gjerne om prosjektene, folka og hvordan vi har det i Fink.</p>
+        </div>
+        <div class="coffee-people">
+          <div><p class="city">Oslo</p><Person p={people.christianV} /></div>
+          <div><p class="city">Trondheim</p><Person p={people.kjell} /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ salaries }}>
+  // expose to module script below
+  window.__FINK_SALARIES = salaries;
+</script>
+
+<script>
+  const nf = new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 0 });
+  const fmt = (n) => nf.format(Math.round(n)).replace(/ /g, ' ');
+
+  // Location filter
+  const segBtns = [...document.querySelectorAll('[data-loc]')];
+  const jobCards = [...document.querySelectorAll('[data-job-loc]')];
+  segBtns.forEach((b) => b.addEventListener('click', () => {
+    segBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    jobCards.forEach((c) => { c.hidden = !(b.dataset.loc === 'alle' || c.dataset.jobLoc === b.dataset.loc); });
+  }));
+
+  // Highlight deep-linked job
+  if (location.hash.startsWith('#stilling-')) {
+    document.querySelector(location.hash)?.classList.add('is-target');
+  }
+
+  // Tabs (ARIA pattern)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
+  });
+
+  // Provisjon calculator: 65 % of billed, minus employer tax (14,1 %) and pension (5 %)
+  const pair = (rangeId, numId) => {
+    const r = document.getElementById(rangeId), n = document.getElementById(numId);
+    r.addEventListener('input', () => { n.value = r.value; calcProv(); });
+    n.addEventListener('input', () => {
+      const v = Number(n.value);
+      if (Number.isFinite(v)) r.value = String(Math.min(Math.max(v, Number(r.min)), Number(r.max)));
+      calcProv();
+    });
+    return n;
+  };
+  const rate = pair('rate-range', 'rate');
+  const hours = pair('hours-range', 'hours');
+  function calcProv() {
+    const r = Math.max(0, Number(rate.value) || 0), h = Math.max(0, Number(hours.value) || 0);
+    const yearly = (r * h * 0.65) / 1.191;
+    document.getElementById('prov-out').textContent = fmt(yearly);
+    document.getElementById('prov-month').textContent = fmt(yearly / 12);
+  }
+  calcProv();
+
+  // Fastlønn by graduation year
+  const data = window.__FINK_SALARIES || [];
+  const year = document.getElementById('year');
+  function calcFast() {
+    const row = data.find((d) => d.year === Number(year.value));
+    if (!row) return;
+    document.getElementById('year-out').textContent = String(row.year);
+    document.getElementById('fast-out').textContent = fmt(row.salary);
+    const diff = row.salary - row.old;
+    document.getElementById('fast-diff').textContent = diff > 0
+      ? `Dette er en lønnsøkning på ${fmt(diff)} kr fra i fjor`
+      : 'Lønnen justeres 1. januar hvert år basert på resultatet til Fink';
+  }
+  year.addEventListener('input', calcFast);
+  calcFast();
+</script>
+
+<style>
+  .crumbs { display: flex; gap: 8px; font-size: .88rem; color: var(--ink-3); margin-bottom: 24px; }
+  .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  .j-hero { padding: clamp(32px, 5vw, 72px) 0 clamp(56px, 7vw, 104px); }
+  .j-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .j-copy .lead { margin-top: 24px; max-width: 48ch; }
+  .j-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .j-media { position: relative; height: clamp(420px, 56vw, 620px); }
+  .j-media img { position: absolute; object-fit: cover; border-radius: var(--r-lg); }
+  .j-img-a { right: 0; top: 0; width: 70%; height: 100%; }
+  .j-img-b { left: 0; bottom: 8%; width: 42%; aspect-ratio: 1; height: auto; border: 8px solid #fff; border-radius: 32px; }
+
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid rgba(33,41,43,.12); }
+  .seg button { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; cursor: pointer; font-size: .92rem; transition: background .2s, color .2s; }
+  .seg button:hover { background: var(--green-100); }
+  .seg button[aria-pressed="true"] { background: var(--green-900); color: #fff; }
+
+  .jobs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .job { grid-column: span 2; background: var(--tint); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: calc(var(--header-h) + 24px); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .job:nth-child(4), .job:nth-child(5) { grid-column: span 3; }
+  .job:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -30px rgba(31,69,68,.5); }
+  .job.is-target { box-shadow: 0 0 0 2px var(--green-900); }
+  .job p { color: var(--ink-2); font-size: .95rem; }
+  .job-tags { display: flex; gap: 6px; }
+  .tag-dark, .tag-light { font-size: .78rem; padding: 3px 11px; border-radius: 999px; }
+  .tag-dark { color: #fff; }
+  .tag-light { background: rgba(255,255,255,.7); }
+  .job-btn { margin-top: auto; align-self: flex-start; min-height: 42px; }
+  .job[hidden] { display: none; }
+
+  .lonn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .lonn-copy .eyebrow { margin-bottom: 18px; }
+  .lonn-copy .lead { margin-top: 20px; }
+  .lonn-points { margin-top: 32px; display: grid; gap: 16px; }
+  .lonn-points li { padding-left: 20px; border-left: 2px solid var(--green); font-size: .98rem; color: var(--ink-2); }
+  .lonn-points strong { color: var(--ink); font-weight: 500; }
+
+  .calc { background: var(--green-900); color: #eef3ec; border-radius: var(--r-xl); padding: clamp(24px, 3.4vw, 44px); }
+  .tabs { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.08); margin-bottom: 32px; }
+  .tabs button { height: 40px; padding: 0 20px; border-radius: 999px; border: 0; background: none; color: #eef3ec; cursor: pointer; font-size: .95rem; transition: background .2s, color .2s; }
+  .tabs button:hover { background: rgba(255,255,255,.1); }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--green-900); }
+  .field { margin-bottom: 24px; }
+  .field label { display: block; font-size: .9rem; color: rgba(238,243,236,.75); margin-bottom: 10px; }
+  .field-row { display: flex; align-items: center; gap: 18px; }
+  .num { display: flex; align-items: baseline; gap: 6px; flex: none; min-width: 148px; justify-content: flex-end; border-bottom: 1px solid rgba(238,243,236,.35); padding-bottom: 4px; }
+  .num input { width: 90px; background: none; border: 0; color: #fff; font-family: var(--serif); font-size: 1.6rem; text-align: right; padding: 0; -moz-appearance: textfield; }
+  .num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .num input:focus { outline: none; }
+  .num:focus-within { border-bottom-color: #fff; }
+  .num span { font-size: .85rem; color: rgba(238,243,236,.7); }
+  .num--year { min-width: 90px; font-family: var(--serif); font-size: 1.6rem; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 4px; border-radius: 4px; background: rgba(238,243,236,.25); cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green); border: 3px solid var(--green-900); box-shadow: 0 0 0 1px var(--green); transition: transform .2s; }
+  input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--green); border: 3px solid var(--green-900); }
+  input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+  .out { margin-top: 32px; padding: 24px; border-radius: 22px; background: rgba(255,255,255,.07); }
+  .out-label { font-size: .9rem; color: rgba(238,243,236,.75); }
+  .out-value { font-family: var(--serif); font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 1.05; color: #fff; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .out-sub, .out-bonus { font-size: .9rem; color: var(--green); margin-top: 8px; }
+  .out-bonus { color: rgba(238,243,236,.8); margin-top: 2px; }
+  .fine { font-size: .8rem; color: rgba(238,243,236,.65); margin-top: 20px; line-height: 1.5; }
+  .bonus ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .bonus li { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(238,243,236,.15); font-size: .8rem; color: rgba(238,243,236,.7); }
+  .bonus li strong { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: #fff; }
+
+  .perks-sec { position: relative; overflow: hidden; }
+  .perks-sec :global(.perks-bird) { position: absolute; left: -60px; bottom: -80px; width: 420px; height: auto; color: var(--green-900); opacity: .08; pointer-events: none; }
+  .perks { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .perk { background: rgba(255,255,255,.7); border-radius: 22px; padding: 24px; transition: background .3s, transform .45s var(--ease); }
+  .perk:hover { background: #fff; transform: translateY(-3px); }
+  .perk-n { font-size: .78rem; color: var(--ink-3); letter-spacing: .08em; }
+  .perk h3 { font-size: 1.3rem; margin: 24px 0 8px; }
+  .perk p { font-size: .9rem; color: var(--ink-2); }
+
+  .life { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .life .eyebrow { margin-bottom: 18px; }
+  .life .lead { margin-top: 20px; }
+  .life-p { margin-top: 16px; color: var(--ink-2); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 170px); grid-template-areas: "a b b" "a c d" "e e f"; gap: 12px; }
+  .gi { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; transition: transform .6s var(--ease); }
+  .gi:hover { transform: scale(1.03); }
+  .gi-0 { grid-area: a; } .gi-1 { grid-area: b; } .gi-2 { grid-area: c; } .gi-3 { grid-area: d; } .gi-4 { grid-area: e; } .gi-5 { grid-area: f; }
+
+  .process { background: var(--sand); border-radius: var(--r-xl); padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
+  .process-head .eyebrow { margin-bottom: 18px; }
+  .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .track-col h3 { margin-bottom: 20px; }
+  .track-col ol { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .track-col li { counter-increment: s; position: relative; padding-left: 48px; font-size: .95rem; color: var(--ink-2); }
+  .track-col li strong { color: var(--ink); font-weight: 500; display: block; }
+  .track-col li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-family: var(--serif); color: var(--green-900); }
+
+  .coffee { position: relative; overflow: hidden; background: var(--brown-100); border-radius: var(--r-xl); padding: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .coffee :global(.coffee-bird) { position: absolute; right: 24px; top: 20px; width: 120px; height: auto; color: var(--brown-900); opacity: .18; pointer-events: none; }
+  .coffee .lead { margin-top: 18px; }
+  .coffee-people { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; position: relative; }
+  .city { font-family: var(--serif); margin-bottom: 12px; color: var(--ink-3); }
+
+  @media (max-width: 1100px) {
+    .jobs { grid-template-columns: 1fr 1fr; }
+    .job, .job:nth-child(4), .job:nth-child(5) { grid-column: span 1; }
+    .perks { grid-template-columns: 1fr 1fr; }
+    .lonn-grid, .life, .process, .coffee { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .j-hero-grid { grid-template-columns: 1fr; }
+    .j-media { height: 420px; }
+    .jobs { grid-template-columns: 1fr; }
+    .tracks, .coffee-people { grid-template-columns: 1fr; }
+    .bonus ul { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-rows: repeat(3, 120px); }
+    .num { min-width: 120px; }
+    .num input { width: 72px; font-size: 1.35rem; }
+  }
+  @media (max-width: 480px) { .perks { gap: 10px; } .perk { padding: 16px; } .perk h3 { font-size: 1.1rem; margin: 14px 0 6px; } .perk p { font-size: .82rem; } }
+</style>

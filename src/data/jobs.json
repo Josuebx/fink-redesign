@@ -1,0 +1,57 @@
+[
+ {
+  "id": "226c148b-1028-4db2-903d-b4c5fcc51ce5",
+  "title": "Bli vår neste backendutvikler",
+  "introduction": "Vi ser etter en trivelig og erfaren backendutvikler som vil være en del av Oslos triveligste arbeidsplass.",
+  "location": [
+   "Oslo"
+  ],
+  "role": [
+   "Utvikler"
+  ]
+ },
+ {
+  "id": "3bb7ec9f-db46-802e-a56b-fcdcb15660c1",
+  "title": "Bli vår neste ServiceNow-utvikler",
+  "introduction": "Vi ser etter en trivelig og erfaren ServiceNow-utvikler som vil være en del av Oslos triveligste arbeidsplass.",
+  "location": [
+   "Oslo"
+  ],
+  "role": [
+   "ServiceNow"
+  ]
+ },
+ {
+  "id": "1577ec9f-db46-803a-b428-e52a03a61f80",
+  "title": "Bli vår neste designer",
+  "introduction": "Vi ser etter en hyggelig og erfaren UX-designer som vil være en del av Oslos triveligste arbeidsplass.",
+  "location": [
+   "Oslo"
+  ],
+  "role": [
+   "Designer"
+  ]
+ },
+ {
+  "id": "513fd054-61a4-4d7c-9573-be86a09ad16d",
+  "title": "Erfaren utvikler i Trondheim",
+  "introduction": "Vi ser etter dyktige utviklere som er motivert til å bygge opp Fink Trondheim og skape trøndelags triveligste arbeidsplass. Vi er allerede en liten gjeng i Trondheim og ønsker å få med oss flere på laget.",
+  "location": [
+   "Trondheim"
+  ],
+  "role": [
+   "Utvikler"
+  ]
+ },
+ {
+  "id": "3057ec9f-db46-80fe-ad32-fbb50130ccd7",
+  "title": "Erfaren designer i Trondheim",
+  "introduction": "Vi ser etter en dyktig designer som er motivert til å bygge opp Fink Trondheim og skape trøndelags triveligste arbeidsplass. Vi er allerede en god gjeng i Trondheim og ønsker å få med oss flere på laget.",
+  "location": [
+   "Trondheim"
+  ],
+  "role": [
+   "Designer"
+  ]
+ }
+]

@@ -1,0 +1,480 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Bird from '../components/Bird.astro';
+import CaseCard from '../components/CaseCard.astro';
+import Person from '../components/Person.astro';
+import customers from '../data/customers.json';
+import hobbies from '../data/hobbies.json';
+import { cases, jobs, groups, people, BOOK_URL, jobId, telHref } from '../data/site.js';
+
+const colA = ['breakfast', 'talk', 'design-tools', 'slider_2', 'kompetanseutvikling', 'slider_4'];
+const colB = ['laughing', 'workshop', 'ingensteds', 'slider_3', 'office', 'slider_6'];
+
+const pick = (prefix) => cases.find((c) => c.slug.startsWith(prefix));
+const featured = ['finn-jobb', 'kilter', 'dips-ki', 'sportai', 'yr-'].map(pick).filter(Boolean);
+const logos = customers.filter((c) => c.shown).slice(0, 18);
+const aiCount = cases.filter((c) => c.group === 'AI').length;
+
+const services = [
+  {
+    title: 'Produkt og design', tint: 'var(--green-100)',
+    text: 'Vi har produktledere, prosjektledere og designere som finner ut hva brukerne trenger, og som får folk, metoder og verktøy til å spille på lag fra første idé til produktet er i drift. Vi designer AI-tjenester som brukerne forstår og stoler på.',
+    tags: ['Tjenestedesign', 'UX- og UI-design', 'Brukerinnsikt', 'Designsystemer', 'Universell utforming', 'Prototyper med AI', 'Produktledelse', 'OKR og roadmaps'],
+    refs: 'Blant annet for Nav, Storebrand, DNV, Tomra, Kahoot! og Spond.',
+    contacts: [people.nora, people.audun], cta: 'Snakk med Nora eller Audun',
+  },
+  {
+    title: 'Utvikling og AI', tint: 'var(--blue)',
+    text: 'Utviklerne våre bygger webløsninger, apper og backend, og tar dem i drift. Vi lager løsninger med språkmodeller, RAG og maskinlæring. Med kodeassistenter og KI-agenter som Claude Code, Codex og GitHub Copilot leverer vi raskere.',
+    tags: ['KI-agenter', 'Språkmodeller og RAG', 'Maskinlæring og MLOps', 'TypeScript og React', 'Kotlin og Java', 'C# og .NET', 'Python', 'Azure, AWS og Google Cloud'],
+    refs: 'Blant annet DIPS KI, Lånekassen, Kilter, Tet Digital, DNB og Yr.',
+    contacts: [people.martine], cta: 'Snakk med Martine',
+  },
+  {
+    title: 'Hele produktteam', tint: 'var(--red-100)',
+    text: 'I likhet med finkefamilien ferdes vi gjerne i flokk. Vi setter sammen hele team med produktleder, designere og utviklere som tar ansvar for et produkt fra idé til drift, eller forsterker teamene dere allerede har.',
+    tags: ['Tverrfaglige team', 'Konsepter og prototyper', 'MVP og lansering', 'Videreutvikling og drift'],
+    refs: 'Blant annet for Telenor, TV 2s QuizMester, Gibson Shipbrokers, Inline X og FeltGIS.',
+    contacts: [people.nora, people.audun, people.martine], cta: 'Snakk med lederne våre',
+  },
+];
+---
+<Base>
+  <!-- ───────── HERO ───────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hello"><Bird class="hello-bird" strokeWidth={1.4} /> Hei, vi er Fink</span>
+        <h1 class="display">En gjeng allsidige nerder som skrur, bygger og setter smarte løsninger ut i livet</h1>
+        <p class="lead">Designere, utviklere og prosjektledere i Oslo og Trondheim. Vi lager digitale tjenester, apper og AI-løsninger – for over 100 kunder siden 2016.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/oppdrag">Se hva vi har laget <Arrow /></a>
+          <a class="btn btn--ghost" href="#kontakt">Snakk med oss</a>
+        </div>
+
+        <a class="hero-jobs" href="/jobb">
+          <span class="avatars" aria-hidden="true">
+            <img src="/img/photos/kjell-stokke.webp" alt="" width="40" height="40" />
+            <img src="/img/photos/hilde-reindal.webp" alt="" width="40" height="40" />
+            <img src="/img/photos/christian-vinterly.webp" alt="" width="40" height="40" />
+          </span>
+          <span><strong>Vil du bli en Finker?</strong> {jobs.length} ledige stillinger i Oslo og Trondheim</span>
+          <Arrow />
+        </a>
+      </div>
+
+      <div class="hero-media" aria-label="Bilder fra hverdagen i Fink" role="img">
+        <div class="col col-a">
+          <div class="track">
+            {[...colA, ...colA].map((n, i) => (<img src={`/img/photos/${n}.webp`} alt="" width="400" height="460" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />))}
+          </div>
+        </div>
+        <div class="col col-b">
+          <div class="track">
+            {[...colB, ...colB].map((n, i) => (<img src={`/img/photos/${n}.webp`} alt="" width="400" height="460" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── PROOF ───────── -->
+  <section class="proof">
+    <div class="wrap">
+      <dl class="stats reveal">
+        <div><dt>kundeoppdrag siden 2016</dt><dd>250+</dd></div>
+        <div><dt>kunder</dt><dd>100+</dd></div>
+        <div><dt>offentlige virksomheter</dt><dd>15+</dd></div>
+        <div><dt>kontorer – Oslo og Trondheim</dt><dd>2</dd></div>
+      </dl>
+      <div class="logos-head reveal">
+        <h2 class="h3">Noen av kundene vi har jobbet med</h2>
+      </div>
+      <ul class="logos reveal">
+        {logos.map((l) => (<li><img src={l.logo} alt={l.name} loading="lazy" decoding="async" /></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── WORK ───────── -->
+  <section class="section bg-sand" id="referanser">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Utvalgte oppdrag</span>
+          <h2 class="h2">Ikke for å bruse med fjæra, men her er noen av jobbene vi har gjort</h2>
+        </div>
+        <a class="btn btn--ghost" href="/oppdrag">Se alle {cases.length} oppdrag <Arrow /></a>
+      </div>
+
+      <div class="work-grid">
+        {featured.map((c, i) => <CaseCard c={c} index={i} class={`reveal w-${i}`} />)}
+      </div>
+
+      <div class="sectors reveal">
+        <span class="muted">Utforsk etter bransje:</span>
+        {groups.map((g) => (<a class="sector" href={`/oppdrag?k=${g.slug}`}>{g.name} <span>{g.count}</span></a>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── SERVICES ───────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Dette er vi gode på</span>
+          <h2 class="h2">I flokk eller én og én</h2>
+          <p class="lead">Vi hjelper kundene våre med å lage smarte løsninger, og tar ansvar for alt fra innsikt og konsepter til ferdige produkter i drift.</p>
+        </div>
+      </div>
+
+      <div class="services">
+        {services.map((s, i) => (
+          <article class="service reveal" style={`--tint:${s.tint}; transition-delay:${i * 80}ms`}>
+            <span class="service-num">0{i + 1}</span>
+            <h3 class="h3">{s.title}</h3>
+            <p class="service-text">{s.text}</p>
+            <ul class="service-tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+            <p class="service-refs">{s.refs}</p>
+            <div class="service-foot">
+              <span class="stack" aria-hidden="true">{s.contacts.map((p) => <img src={p.img} alt="" width="40" height="40" loading="lazy" />)}</span>
+              <div>
+                <p class="service-cta">{s.cta}</p>
+                <p class="service-mail">
+                  {s.contacts.map((p, k) => (<>{k > 0 && <span> · </span>}<a href={`mailto:${p.email}`}>{p.email}</a></>))}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── AI ───────── -->
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="ai reveal">
+        <Bird class="ai-bird" strokeWidth={0.7} />
+        <div class="ai-copy">
+          <span class="eyebrow">AI i praksis</span>
+          <h2 class="h2">Vil du lykkes med AI?</h2>
+          <p>Mye tid går med til rutinearbeid som kunne gått av seg selv. Vi hjelper deg å finne oppgavene der AI-agenter og språkmodeller faktisk sparer tid. Vi bruker fagkunnskapen, erfaringen og tverrfagligheten vår til å finne relevante caser og god implementering av løsninger som letter hverdagen.</p>
+          <ul class="ai-uses">
+            {['Saksbehandling', 'Dokumenter og e-post', 'Rapportering', 'Kundeservice', 'Gamle systemer som skal moderniseres'].map((u) => <li>{u}</li>)}
+          </ul>
+          <a class="btn btn--light" href="/oppdrag?k=ai">Se {aiCount} AI-oppdrag <Arrow /></a>
+        </div>
+        <div class="ai-people">
+          <div>
+            <p class="ai-city">Snakk med oss i Oslo</p>
+            <Person p={people.thomasH} />
+            <Person p={people.christianN} />
+          </div>
+          <div>
+            <p class="ai-city">Snakk med oss i Trondheim</p>
+            <Person p={people.kjell} />
+            <Person p={people.hilde} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── CONTACT ───────── -->
+  <section class="section--tight" id="kontakt">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="contact-copy">
+          <h2 class="h2">Vil du vite hvordan vi kan hjelpe?</h2>
+          <p class="lead">Vi har alltid tid til en prat. Mats og Thomas hjelper deg å forstå behovet og finne de rette folka til prosjektet ditt.</p>
+          <a class="btn" href={BOOK_URL} target="_blank" rel="noopener">Book et møte <Arrow /></a>
+        </div>
+        <div class="contact-cards">
+          {[people.mats, people.thomasR].map((p) => (
+            <div class="c-card">
+              <img src={p.img} alt={p.name} width="380" height="440" loading="lazy" />
+              <div class="c-info">
+                <p class="c-name">{p.name}</p>
+                <a href={telHref(p.tel)}>{p.tel}</a>
+                <a href={`mailto:${p.email}`}>{p.email}</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── CAREERS ───────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="career reveal">
+        <div class="career-media"><img src="/img/photos/hanger.webp" alt="Folk som koser seg i Fink" width="900" height="1350" loading="lazy" /></div>
+        <div class="career-copy">
+          <span class="eyebrow">Jobb hos oss</span>
+          <h2 class="h2">Lei av å forhandle på lønnen din?</h2>
+          <p class="lead">Vi er helt åpne om hva vi tilbyr. Fink er laget av de ansatte, for de ansatte – og alle vet hva de andre tjener.</p>
+          <dl class="facts">
+            <div><dt>Provisjonslønn</dt><dd>65 %</dd><p>av det du fakturerer, med trekk for arbeidsgiveravgift og pensjon</p></div>
+            <div><dt>Garantilønn</dt><dd>50 000</dd><p>kr/måned mellom oppdrag</p></div>
+            <div><dt>Ferie</dt><dd>5–6 uker</dd><p>du velger selv mellom ferie og ekstra lønn</p></div>
+          </dl>
+          <ul class="mini-jobs">
+            {jobs.map((j) => (
+              <li><a href={`/jobb#${jobId(j)}`}><span class="mj-role">{j.role[0]}</span><span class="mj-title">{j.title}</span><span class="mj-loc">{j.location[0]}</span><Arrow /></a></li>
+            ))}
+          </ul>
+          <div class="career-actions">
+            <a class="btn" href="/jobb">Se jobb hos oss <Arrow /></a>
+            <a class="link-arrow" href="/jobb#lonn">Regn ut lønnen din <Arrow /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── HOBBY ───────── -->
+  <section class="section hobby-sec">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Laget på fritiden</span>
+          <h2 class="h2">Vi er en gjeng som liker å lage ting</h2>
+        </div>
+        <div class="rail-nav" aria-hidden="false">
+          <button type="button" class="rail-btn" data-rail="prev" aria-label="Forrige"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="rail-btn" data-rail="next" aria-label="Neste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="rail" data-rail-track tabindex="0" aria-label="Hobbyprosjekter">
+      {hobbies.map((h) => (
+        <a class="hobby" href={h.link} target="_blank" rel="noopener">
+          <div class="hobby-img">{h.image && <img src={h.image} alt="" loading="lazy" width="900" height="675" />}</div>
+          <p class="hobby-by">Laget av {h.maker}</p>
+          <h3 class="hobby-title">{h.title}</h3>
+          <p class="hobby-text">{h.text}</p>
+          <span class="ext">{h.link && new URL(h.link).hostname.replace(/^www\./, '')} <Arrow dir="out" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding: clamp(32px, 4vw, 56px) 0 clamp(48px, 6vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .hello { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 10px; border-radius: 999px; background: var(--green-100); font-size: .92rem; font-weight: 500; margin-bottom: 28px; }
+  .hello :global(.hello-bird) { width: 24px; height: 22px; color: var(--green-900); }
+  .hero h1 { max-width: 15ch; }
+  .hero .lead { margin-top: 28px; max-width: 52ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero-jobs {
+    margin-top: 48px; display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px;
+    border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .93rem; max-width: 100%;
+    transition: background .25s, border-color .25s;
+  }
+  .hero-jobs strong { font-weight: 500; }
+  .hero-jobs > :global(svg) { width: 16px; height: 16px; flex: none; transition: transform .3s var(--ease); }
+  .hero-jobs:hover { background: var(--blue); border-color: var(--blue); }
+  .hero-jobs:hover > :global(svg) { transform: translateX(3px); }
+  .avatars { display: flex; flex: none; }
+  .avatars img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -10px; }
+  .avatars img:first-child { margin-left: 0; }
+
+  .hero-media {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    height: clamp(520px, 74vh, 720px); overflow: hidden; border-radius: var(--r-xl);
+  }
+  .col { overflow: hidden; }
+  .track { display: flex; flex-direction: column; gap: 14px; animation: rise 60s linear infinite; will-change: transform; }
+  .col-b .track { animation-direction: reverse; animation-duration: 70s; }
+  .hero-media:hover .track { animation-play-state: paused; }
+  .track img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 22px; background: var(--gray); }
+  @keyframes rise { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 7px)); } }
+
+  /* PROOF */
+  .proof { padding: 0 0 clamp(64px, 8vw, 112px); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; }
+  .stats > div { padding: 28px 24px 28px 0; display: flex; flex-direction: column-reverse; gap: 6px; }
+  .stats > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stats dd { margin: 0; font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -0.02em; color: var(--green-900); }
+  .stats dt { font-size: .9rem; color: var(--ink-3); }
+  .logos-head { margin: clamp(48px, 6vw, 80px) 0 24px; }
+  .logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+  .logos li { display: grid; place-items: center; height: 108px; padding: 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .3s; }
+  .logos img { max-height: 34px; max-width: min(120px, 100%); width: auto; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .35s, opacity .35s, transform .35s var(--ease); }
+  .logos li:hover { background: var(--paper); }
+  .logos li:hover img { filter: none; opacity: 1; transform: scale(1.05); }
+
+  /* WORK */
+  .work-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .work-grid > :global(.case) { grid-column: span 2; }
+  .work-grid > :global(.w-0) { grid-column: span 4; grid-row: span 1; }
+  .work-grid > :global(.w-0 .case-media) { aspect-ratio: 16 / 9; }
+  .work-grid > :global(.w-1 .case-media) { aspect-ratio: auto; flex: 1; min-height: 220px; }
+  .work-grid > :global(.w-0 .case-title) { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .sectors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 40px; font-size: .9rem; }
+  .sectors .muted { margin-right: 6px; }
+  .sector { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(33,41,43,.18); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+  .sector span { font-size: .75rem; color: var(--ink-3); transition: color .2s; }
+  .sector:hover { background: var(--green-900); border-color: var(--green-900); color: #fff; }
+  .sector:hover span { color: rgba(255,255,255,.7); }
+
+  /* SERVICES */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service { background: var(--tint); border-radius: var(--r-lg); padding: clamp(28px, 3vw, 40px); display: flex; flex-direction: column; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -32px rgba(31,69,68,.5); }
+  .service-num { font-size: .8rem; font-weight: 500; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 40px; }
+  .service h3 { margin-bottom: 16px; }
+  .service-text { font-size: .96rem; color: var(--ink-2); }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+  .service-tags li { font-size: .8rem; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.65); }
+  .service-refs { font-size: .85rem; color: var(--ink-3); margin: 20px 0 28px; }
+  .service-foot { margin-top: auto; padding-top: 28px; display: flex; gap: 14px; align-items: center; border-top: 1px solid rgba(33,41,43,.1); }
+  .stack { display: flex; flex: none; }
+  .stack img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--tint); margin-left: -12px; }
+  .stack img:first-child { margin-left: 0; }
+  .service-cta { font-family: var(--serif); font-size: 1.05rem; }
+  .service-mail { font-size: .82rem; line-height: 1.5; word-break: break-word; }
+  .service-mail a { text-decoration: none; border-bottom: 1px solid rgba(33,41,43,.25); transition: border-color .2s; }
+  .service-mail a:hover { border-color: currentColor; }
+
+  /* AI */
+  .ai { position: relative; overflow: hidden; background: var(--green-900); color: #eef3ec; border-radius: var(--r-xl); padding: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); }
+  .ai :global(.ai-bird) { position: absolute; right: -30px; bottom: -70px; width: 340px; height: auto; color: var(--green); opacity: .16; pointer-events: none; }
+  .ai > * { position: relative; }
+  .ai .eyebrow { color: var(--green); margin-bottom: 18px; }
+  .ai h2 { margin-bottom: 20px; }
+  .ai-copy p { color: rgba(238,243,236,.82); max-width: 56ch; }
+  .ai-uses { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 32px; }
+  .ai-uses li { font-size: .85rem; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(197,219,187,.4); color: var(--green-100); }
+  .ai-people { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: center; }
+  .ai-people > div { display: grid; gap: 22px; align-content: start; }
+  .ai-city { font-family: var(--serif); font-size: 1.05rem; color: var(--green); }
+  .ai :global(.person .role) { color: rgba(238,243,236,.6); }
+  .ai :global(.person .contact) { color: #fff; }
+  .ai :global(.person .contact a) { word-break: break-all; }
+
+  /* CONTACT */
+  .contact { background: var(--green-100); border-radius: var(--r-xl); padding: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .contact .lead { margin: 20px 0 32px; max-width: 46ch; }
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .c-card { background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .c-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(31,69,68,.5); }
+  .c-card img { width: 100%; aspect-ratio: 6/7; object-fit: cover; }
+  .c-info { padding: 16px 18px 18px; display: flex; flex-direction: column; font-size: .88rem; }
+  .c-name { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 4px; }
+  .c-info a { text-decoration: none; width: fit-content; word-break: break-all; }
+  .c-info a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* CAREER */
+  .career { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 80px); align-items: stretch; background: var(--red-100); border-radius: var(--r-xl); padding: clamp(20px, 2.4vw, 32px); }
+  .career-media { border-radius: calc(var(--r-xl) - 16px); overflow: hidden; min-height: 420px; }
+  .career-media img { width: 100%; height: 100%; object-fit: cover; }
+  .career-copy { padding: clamp(16px, 3vw, 40px) clamp(8px, 2vw, 32px) clamp(16px, 3vw, 40px) 0; display: flex; flex-direction: column; }
+  .career .eyebrow { margin-bottom: 18px; }
+  .career .lead { margin-top: 18px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
+  .facts > div { background: rgba(255,255,255,.6); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; }
+  .facts dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 500; order: 0; }
+  .facts dd { margin: 6px 0 6px; font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; color: var(--brown-900); }
+  .facts p { font-size: .82rem; color: var(--ink-2); line-height: 1.4; }
+  .mini-jobs { border-top: 1px solid rgba(33,41,43,.14); }
+  .mini-jobs a { display: grid; grid-template-columns: 96px 1fr auto 18px; gap: 14px; align-items: center; padding: 13px 4px; border-bottom: 1px solid rgba(33,41,43,.14); text-decoration: none; transition: padding .3s var(--ease), background .3s; }
+  .mini-jobs a:hover { padding-left: 12px; background: rgba(255,255,255,.45); }
+  .mini-jobs :global(svg) { width: 16px; height: 16px; opacity: .5; transition: transform .3s var(--ease), opacity .3s; }
+  .mini-jobs a:hover :global(svg) { transform: translateX(3px); opacity: 1; }
+  .mj-role { font-size: .76rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--brown-900); color: #fff; width: fit-content; }
+  .mj-title { font-family: var(--serif); font-size: 1.08rem; }
+  .mj-loc { font-size: .85rem; color: var(--ink-3); }
+  .career-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 32px; }
+
+  /* HOBBY */
+  .rail-nav { display: flex; gap: 8px; }
+  .rail-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(33,41,43,.25); background: transparent; display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+  .rail-btn svg { width: 20px; height: 20px; }
+  .rail-btn:hover:not(:disabled) { background: var(--ink); color: #fff; }
+  .rail-btn:disabled { opacity: .3; cursor: default; }
+  .rail {
+    display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 4px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 12px;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .hobby { flex: 0 0 clamp(270px, 28vw, 380px); scroll-snap-align: start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 14px 22px; text-decoration: none; display: flex; flex-direction: column; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .hobby:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(31,69,68,.45); }
+  .hobby-img { aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; background: var(--gray); margin-bottom: 18px; }
+  .hobby-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .hobby:hover .hobby-img img { transform: scale(1.04); }
+  .hobby-by { font-size: .8rem; color: var(--ink-3); padding: 0 8px; }
+  .hobby-title { font-size: 1.35rem; margin: 4px 0 8px; padding: 0 8px; }
+  .hobby-text { font-size: .9rem; color: var(--ink-2); padding: 0 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hobby .ext { margin-top: auto; padding: 16px 8px 0; display: inline-flex; align-items: center; gap: 4px; font-size: .85rem; color: var(--ink-3); }
+  .hobby .ext :global(svg) { width: 14px; height: 14px; transition: transform .25s var(--ease); }
+  .hobby:hover .ext { color: var(--ink); }
+  .hobby:hover .ext :global(svg) { transform: translate(2px, -2px); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .services { grid-template-columns: 1fr; }
+    .service-num { margin-bottom: 20px; }
+    .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ai, .contact { grid-template-columns: 1fr; }
+    .career { grid-template-columns: 1fr; }
+    .career-media { min-height: 0; aspect-ratio: 16/10; }
+    .career-copy { padding: 8px; }
+  }
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { max-width: 18ch; }
+    .hero-media { height: 420px; grid-template-columns: 1fr 1fr; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .work-grid > :global(.case), .work-grid > :global(.w-0) { grid-column: span 1; }
+    .work-grid > :global(.w-0) { grid-column: span 2; }
+    .work-grid > :global(.w-1 .case-media) { aspect-ratio: 4/3; flex: none; min-height: 0; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .hero-media { height: 340px; border-radius: var(--r-lg); }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-grid > :global(.w-0) { grid-column: span 1; }
+    .work-grid > :global(.w-0 .case-media) { aspect-ratio: 4/3; }
+    .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .logos li { height: 84px; padding: 16px; }
+    .ai-people { grid-template-columns: 1fr; }
+    .c-info { padding: 12px 12px 14px; font-size: .8rem; }
+    .ai :global(.ai-bird) { width: 220px; }
+    .facts { grid-template-columns: 1fr; }
+    .mini-jobs a { grid-template-columns: 1fr 18px; gap: 4px 12px; }
+    .mj-role { grid-column: 1; }
+    .mj-title { grid-column: 1; }
+    .mj-loc { grid-column: 1; }
+    .mini-jobs :global(svg) { grid-column: 2; grid-row: 1 / span 3; }
+    .hero-jobs { border-radius: 22px; align-items: center; }
+  }
+</style>
+
+<script>
+  const track = document.querySelector('[data-rail-track]');
+  const prev = document.querySelector('[data-rail="prev"]');
+  const next = document.querySelector('[data-rail="next"]');
+  if (track && prev && next) {
+    const step = () => (track.querySelector('.hobby')?.getBoundingClientRect().width ?? 320) + 20;
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
